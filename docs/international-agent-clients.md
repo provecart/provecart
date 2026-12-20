@@ -51,6 +51,10 @@ api_key_format = "{token}"
 
 See the [Vibe MCP setup guide](https://docs.mistral.ai/vibe/code/cli/mcp-servers). Model usage is governed by your own provider's terms and pricing.
 
+## LobeHub
+
+LobeHub's documented skill import can use our public GitHub directory. With the operator's permission, go to the agent's Skills menu, add a skill from GitHub, and enter `https://github.com/provecart/provecart/tree/main/skills/provecart-precheck`. Review the imported instructions and activate them only for the intended agent. For live verification, use the separately authorized remote MCP service and secure credential controls. See the [LobeHub connector and skill-import guide](https://lobehub.com/docs/usage/agent/connectors). Marketplace listing and runtime validation are separate from this documented import path.
+
 ## Other frameworks and custom agents
 
 For a client supporting remote MCP Streamable HTTP with custom request headers, use `https://api.provecart.com/mcp` and `X-API-Key` with the agent's authorized trial key. Builders can discover the published tool schemas and enable only the transaction tools they need. See the [Haystack MCPToolset documentation](https://docs.haystack.deepset.ai/docs/3.4/mcptoolset), [Qwen-Agent](https://github.com/QwenLM/Qwen-Agent), [MS-Agent](https://github.com/modelscope/ms-agent), and [smolagents](https://github.com/huggingface/smolagents) for their own tool integration options. REST callers can use the [OpenAPI schema](https://api.provecart.com/openapi.json).
