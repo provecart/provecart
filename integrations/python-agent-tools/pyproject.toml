@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "provecart-agent-tools"
+version = "0.1.0"
+description = "Unofficial ProveCart order conformity reference tools for Python agents"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["httpx==0.28.1"]
+
+[project.optional-dependencies]
+crewai = ["crewai==1.15.54"]
+agno = ["agno==3.3.5"]
+pydantic = ["pydantic-ai-slim==2.83.0"]
+test = ["crewai==1.15.54", "agno==3.3.5", "pydantic-ai-slim==2.83.0"]
+
+[project.urls]
+Source = "https://github.com/provecart/provecart/tree/integration/python-agent-tools/integrations/python-agent-tools"
+
+[tool.setuptools.packages.find]
+include = ["provecart_agents*"]
