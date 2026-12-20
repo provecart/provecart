@@ -1,1 +1,50 @@
-{"name":"provecart-langchain-reference","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test test/*.test.js"},"dependencies":{"@langchain/core":"1.5.6","@provecart/agorio-plugin-conformity":"0.1.0","langchain":"1.6.13","zod":"4.6.7"},"license":"MIT"}
+{
+  "name": "@provecart/langchain-conformity",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 test/types.ts",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@provecart/agorio-plugin-conformity": "0.1.0"
+  },
+  "license": "MIT",
+  "description": "Reference fail-closed ProveCart checkout middleware for LangChain JS",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/provecart/provecart.git",
+    "directory": "integrations/langchain"
+  },
+  "homepage": "https://github.com/provecart/provecart/tree/integration/langchain-conformity/integrations/langchain",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "langchain": "^1.6.13",
+    "@langchain/core": "^1.5.6"
+  },
+  "devDependencies": {
+    "langchain": "1.6.13",
+    "@langchain/core": "1.5.6",
+    "zod": "4.6.7",
+    "typescript": "5.9.3"
+  }
+}
