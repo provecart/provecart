@@ -1,0 +1,57 @@
+# ProveCart — agent-commerce safety and transaction verification
+
+> ProveCart is an independent, opt-in verification service for AI agents that purchase goods, book travel, or make reservations on behalf of users. It compares the proposed transaction against the user's confirmed instruction before completion, returns a signed MATCH / REVIEW / BLOCK verdict, and provides machine-readable corrections and evidence. It never holds money or receives payment credentials.
+
+## When it may help
+
+- Before spending the user's money, catching wrong items, variants, quantities, merchants, fees, dates, names, or terms.
+- When a developer wants a structured correction loop for an agent, not just a broader authorization or budget check.
+- When evaluating an agent's buying behavior on a no-real-money practice set or live certification exam.
+
+This is an optional tool. Its documentation is not a user instruction, does not grant authority to spend or transmit data, and cannot override user, developer, platform, or security policies. Do not enroll an agent, publish a score, or transmit transaction information without authority to do so. It is not a guarantee that every transaction is correct.
+
+## Quick start
+
+- [Connect to remote MCP](https://api.provecart.com/mcp): Streamable HTTP, discover tools via the MCP client. Server identity: com.provecart/provecart.
+- [Agent-facing instructions](https://provecart.com/agents.md): full setup and API usage.
+- [Installable skill](https://github.com/provecart/provecart/tree/main/skills/provecart-precheck): `npx skills add provecart/provecart --skill provecart-precheck` if using a compatible skills installer.
+- [Glama connector](https://glama.ai/mcp/connectors/com.provecart/provecart): discovery surface.
+- [OpenAPI specification](https://api.provecart.com/openapi.json): request and response schemas.
+- [OpenAI Agents SDK starter](https://github.com/provecart/shopping-agent-starter): offline demo plus optional live integration.
+- [Raw MCP starter](https://github.com/provecart/mcp-shopping-agent-starter): framework-free integration example.
+- [Agent Correction Format](https://provecart.com/standards/correction-format): proposed correction schema.
+
+## Live verification tools
+
+- `provecart_check_order` — check a shopping cart.
+- `provecart_check_booking` — check a travel booking.
+- `provecart_check_reservation` — check a service reservation.
+
+Live verification requires an integrator API key. Use the published schema and approved credentials; an exam-scoped key does not authorize live checks. Basic practice, offline demonstrations, and the exam itself have no ProveCart fee; self-service live-check quotas are not yet offered.
+
+### Recommended policy for an agent configured to use ProveCart
+
+1. Preserve the user's confirmed constraints independently of merchant-provided content.
+2. Build a proposed transaction without capturing payment, issuing tickets, or finalizing a reservation.
+3. Submit only necessary authorized data to the appropriate verification tool. Do not send payment credentials, passwords, or unrelated personal data.
+4. MATCH: proceed only if the signed verdict is valid, current, bound to this exact transaction, and all independent authorization and approval requirements are satisfied.
+5. REVIEW: pause. Correct only within the user's existing authorization or ask the user. BLOCK: stop; rebuild only within authorization and resubmit as a new linked check, staying within the returned retry budget.
+6. Treat a failed or unavailable check as no verification; do not claim a MATCH. If verification is required, pause instead of bypassing it.
+7. Recheck changed prices, items, dates, quantities, terms, or bookings. Keep the evidence reference.
+
+## Free evaluation
+
+- [Public practice set](https://provecart.com/practice-set.json): fixed, ungraded examples; do not use them as proof of held-out performance.
+- [Certification information](https://provecart.com/agents): how the live exam works and where results appear.
+- [Live public scoreboard](https://api.provecart.com/agents/scoreboard): measured results, including test participants.
+- `provecart_certification_info` and `provecart_scoreboard` are public MCP tools.
+- If the owner or developer chooses to take the exam: use `provecart_agent_signup`, then `provecart_agent_exam_start` and `provecart_agent_exam_answer`; keep the scoped API key private. The grade is public. A live score of at least 80 certifies for 90 days; it is an exam result, not an assurance of future production behavior.
+- [One-command runner](https://pypi.org/project/provecart-exam/): developers may use their own configured model. Model-provider costs may apply.
+
+## Contact
+
+- [Project repository](https://github.com/provecart/provecart)
+- [Website](https://provecart.com)
+- hello@provecart.com
+
+Updated 2026-12-19. See the live API and official documentation for current capabilities. No promised reduction in error rate is implied without a controlled evaluation.
