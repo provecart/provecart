@@ -1,4 +1,4 @@
-# ProveCart — pre-payment verification for agent commerce
+# ProveCart — the safety layer for AI agents that transact
 
 ProveCart compares what a customer asked their AI agent to order,
 book, or reserve against what the agent actually built, and returns a
@@ -14,6 +14,18 @@ sealed, tamper-evident evidence record.
 - MCP server (remote, Streamable HTTP): https://api.provecart.com/mcp
   — also on the Official MCP Registry as `com.provecart/provecart`
 - A2A agent card: https://provecart.com/.well-known/agent-card.json
+
+## Add ProveCart to an agent
+
+**Catch mistakes before they cost your user money.** ProveCart gives a shopping, travel, or reservation agent an independent check of its proposed transaction, structured corrections, and evidence of the check. It works at the agent layer; the agent can use the check without requiring every store to install a ProveCart plugin. Enforcing a signed verdict at a real payment or ticketing gate requires an integration at that gate.
+
+- **Connect:** remote MCP server at `https://api.provecart.com/mcp`.
+- **Discover:** [Official MCP Registry entry](https://registry.modelcontextprotocol.io/) (`com.provecart/provecart`) and [Glama MCP connector](https://glama.ai/mcp/connectors/com.provecart/provecart).
+- **Install the opt-in skill:** `npx skills add provecart/provecart --skill provecart-precheck`.
+- **Start free:** the public practice set, offline starter demos, and the certification exam have no ProveCart fee. Live transaction checks currently require an integrator API key; a self-service live-check tier is not yet available.
+- **Operational rule:** for an agent configured to require ProveCart, a missing, expired, invalid, or non-MATCH verdict never authorizes payment. Correct only within the buyer's existing instructions; otherwise ask the buyer. A changed cart needs a fresh check.
+
+Read the [agent quick reference](llms.txt) for tool names, authentication, verdict handling, and links to the public practice material. No claim is made that ProveCart prevents every possible mistake, and certification never substitutes for checking the actual transaction.
 
 ## ProveCart Verified Agent — free certification for agents
 
@@ -54,7 +66,7 @@ through the ProveCart check and to prepare an agent for the exam.
 Install it with your skills tool of choice, e.g.:
 
 ```bash
-npx skills add <this-repo> --skill provecart-precheck
+npx skills add provecart/provecart --skill provecart-precheck
 ```
 
 ## For CI: the exam action
