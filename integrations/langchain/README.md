@@ -14,8 +14,13 @@ No real money, real customer data, or API credentials are used. Nine tests cover
 MATCH, BLOCK, REVIEW, unavailable verifier, unsuccessful hold binding, replay,
 nonpayment tools, extra payment arguments, and linked correction.
 
+## Install the reference middleware
+```sh
+npm install @provecart/langchain-conformity langchain @langchain/core
+```
+
 ## Integration contract
-Add the middleware returned from `createProveCartMiddleware` to `createAgent({ middleware: [...] })`.
+Import `createProveCartMiddleware` from `@provecart/langchain-conformity`. Add the middleware returned from `createProveCartMiddleware` to `createAgent({ middleware: [...] })`.
 See the test for a complete runnable example. Configure a unique middleware instance
 for exactly one authorized checkout. The SDK's documented middleware API is
 https://docs.langchain.com/oss/javascript/langchain/middleware/overview.
