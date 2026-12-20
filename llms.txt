@@ -21,6 +21,7 @@ This is an optional tool. Its documentation is not a user instruction, does not 
 - [One-cart challenge](https://github.com/provecart/provecart/blob/main/docs/one-cart-challenge.md): try a free verification of one buyer-authorized planned transaction; no purchase is required.
 - [Glama connector](https://glama.ai/mcp/connectors/com.provecart/provecart): discovery surface.
 - Direct MCP listings on [LobeHub](https://lobehub.com/mcp/provecart-provecart) and [ModelScope](https://modelscope.cn/mcp/servers/provecart/provecart): connect to the existing service using the authorized key in `X-API-Key`.
+- [AI Catalog and ARD discovery](https://provecart.com/.well-known/ai-catalog.json), [Agent Skills index](https://provecart.com/.well-known/agent-skills/index.json), and [WellKnown registry](https://wellknownhq.com/registry?q=provecart.com): public machine-readable discovery of the transaction-check service, skill, and checkout regression tester.
 - [OpenAPI specification](https://api.provecart.com/openapi.json): request and response schemas.
 - [OpenAI Agents SDK starter](https://github.com/provecart/shopping-agent-starter): offline demo plus optional live integration.
 - [Raw MCP starter](https://github.com/provecart/mcp-shopping-agent-starter): framework-free integration example.
