@@ -4,6 +4,12 @@ Unofficial MIT reference integrations for CrewAI 1.15.54, Agno 3.3.5 and
 PydanticAI 2.83.0. Tested on Python 3.12.16 and HTTPX 0.28.1. No platform
 endorsement or partnership is implied.
 
+## Install from PyPI (once the release is published)
+```sh
+pip install "provecart-agent-tools[crewai]==0.1.0"
+# Replace crewai with agno or pydantic for the other adapters.
+```
+
 ## Install from this directory
 ```sh
 pip install ".[crewai]"  # or .[agno], .[pydantic]
