@@ -22,8 +22,13 @@
     "@agorio/sdk": "^0.9.0"
   },
   "scripts": {
-    "test": "node --test",
-    "check": "node --check src/index.js"
+    "check": "node --check src/index.js",
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 test/types.ts",
+    "test": "node --test test/*.test.js",
+    "test:unit": "node --test test/plugin.test.js",
+    "test:integration": "node --test test/agorio-sdk.test.js",
+    "test:live": "node scripts/live-verifier-smoke.js",
+    "prepublishOnly": "npm run check && npm run typecheck && npm test"
   },
   "keywords": [
     "agorio",
@@ -34,9 +39,23 @@
   ],
   "license": "MIT",
   "author": "ProveCart",
+  "devDependencies": {
+    "@agorio/sdk": "0.9.0",
+    "@types/node": "22.15.3",
+    "express": "4.22.3",
+    "typescript": "5.9.3"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/provecart/provecart.git",
     "directory": "integrations/agorio"
+  },
+  "homepage": "https://github.com/provecart/provecart/tree/integration/agorio-conformity/integrations/agorio",
+  "bugs": {
+    "url": "https://github.com/provecart/provecart/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
