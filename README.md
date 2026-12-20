@@ -19,10 +19,10 @@ sealed, tamper-evident evidence record.
 
 **Catch mistakes before they cost your user money.** ProveCart gives a shopping, travel, or reservation agent an independent check of its proposed transaction, structured corrections, and evidence of the check. It works at the agent layer; the agent can use the check without requiring every store to install a ProveCart plugin. Enforcing a signed verdict at a real payment or ticketing gate requires an integration at that gate.
 
-- **Connect:** remote MCP server at `https://api.provecart.com/mcp`.
+- **Connect:** remote MCP server at `https://api.provecart.com/mcp` with a trial or integrator key in the `X-API-Key` header.
 - **Discover:** [Official MCP Registry entry](https://registry.modelcontextprotocol.io/) (`com.provecart/provecart`) and [Glama MCP connector](https://glama.ai/mcp/connectors/com.provecart/provecart).
 - **Install the opt-in skill:** `npx skills add provecart/provecart --skill provecart-precheck`.
-- **Start free:** use the new [zero-key local preflight](tools/agent-preflight.md) to catch explicit single-product cart inconsistencies without a signup or network call. The public practice set, offline starter demos, and the certification exam also have no ProveCart fee. Live transaction checks currently require an integrator API key; a self-service live-check tier is not yet available.
+- **Start free:** use the new [zero-key local preflight](tools/agent-preflight.md) to catch explicit single-product cart inconsistencies without a signup or network call. The public practice set, offline starter demos, and the certification exam also have no ProveCart fee. **Live verification is now available with 25 free lifetime checks** per self-service account. [Enroll and try a synthetic check in 60 seconds](docs/live-verification.md). No payment method or automatic overage charges; rate limits apply. Paid integrator and pay-per-check options remain available.
 - **Operational rule:** for an agent configured to require ProveCart, a missing, expired, invalid, or non-MATCH verdict never authorizes payment. Correct only within the buyer's existing instructions; otherwise ask the buyer. A changed cart needs a fresh check.
 
 Read the [agent quick reference](llms.txt) for tool names, authentication, verdict handling, and links to the public practice material. No claim is made that ProveCart prevents every possible mistake, and certification never substitutes for checking the actual transaction.
