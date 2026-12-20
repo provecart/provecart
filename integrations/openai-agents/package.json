@@ -1,0 +1,1 @@
+{"name":"provecart-openai-agents-reference","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test test/*.test.js"},"dependencies":{"@openai/agents":"0.24.0","@provecart/agorio-plugin-conformity":"0.1.0","zod":"4.6.7"},"license":"MIT"}
