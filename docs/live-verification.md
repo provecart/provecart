@@ -22,6 +22,8 @@ You can also provide an existing trial credential through the `PROVECART_API_KEY
 
 ## Machine-readable onboarding
 
+Discover the current trial plan and enrollment contract with the public, read-only [onboarding endpoint](https://api.provecart.com/agents/onboard). The MCP server also advertises the onboarding path during initialization.
+
 If a developer or user has authorized enrollment, request the following endpoint. Reuse the issued key across sessions; do not enroll repeatedly or evade limits.
 
 ```
