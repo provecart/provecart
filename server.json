@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.provecart/provecart",
+  "description": "ProveCart helps agents make fewer mistakes before payment. Free practice exam & certification.",
+  "title": "ProveCart",
+  "version": "1.0.2",
+  "websiteUrl": "https://provecart.com/agents",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.provecart.com/mcp",
+      "headers": [
+        {
+          "description": "API key issued by ProveCart. Required for the check tools (integrator key) and the agent tools (the scoped key from self-serve signup, or an integrator key); the signup, scoreboard and certification-info tools are public.",
+          "isSecret": true,
+          "name": "X-API-Key"
+        }
+      ]
+    }
+  ]
+}
