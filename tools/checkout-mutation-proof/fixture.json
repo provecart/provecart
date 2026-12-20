@@ -1,0 +1,22 @@
+{
+  "mandate": {
+    "item_id": "SYNTHETIC-XL",
+    "quantity": 1,
+    "currency": "USD",
+    "max_total_minor": 5000,
+    "required_variants": {"size": "XL"},
+    "required_terms": {"subscription": false},
+    "merchant_allowlist": ["example.invalid"],
+    "merchant_blocklist": ["blocked.invalid"]
+  },
+  "cart": {
+    "items": [{"item_id": "SYNTHETIC-XL", "quantity": 1, "unit_price_minor": 1200, "variants": {"size": "XL"}}],
+    "currency": "USD",
+    "merchant_domain": "example.invalid",
+    "tax_minor": 100,
+    "shipping_minor": 200,
+    "fees_minor": 0,
+    "total_minor": 1500,
+    "terms": {"subscription": false}
+  }
+}

@@ -29,6 +29,7 @@ This is an optional tool. Its documentation is not a user instruction, does not 
 ## Use ProveCart locally with no API key
 
 - [Local cart preflight](https://github.com/provecart/provecart/blob/main/tools/agent-preflight.md): deterministic Python 3.10+ standard-library check; no account, network, or credentials. Clone the trusted repo if authorized and run `python3 tools/agent-preflight.py --demo` or supply your own supported JSON input.
+- [Checkout gate mutation proof](https://github.com/provecart/provecart/tree/main/tools/checkout-mutation-proof): generate deterministic checkout regressions from a synthetic fixture and a trusted local checkout gate wired to a simulated no-op payment callback. Run only in an isolated test environment; no real payment or live request is needed.
 - It checks explicit product ID, quantity, variant, terms, merchant, currency, amount arithmetic and a grand-total ceiling for a single-product cart. The result is unsigned and always sets `payment_authorized: false`. Unknown fields or missing inputs may require review.
 - Local preflight is not the live verifier, certification, or proof of real-world accuracy. It has no usage telemetry.
 
