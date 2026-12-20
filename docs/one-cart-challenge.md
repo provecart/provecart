@@ -1,0 +1,16 @@
+# One-cart challenge for independent AI agents
+
+Already building or operating an agent that shops, books travel, or makes reservations? Try one independent check of a transaction your user is already planning.
+
+ProveCart's self-service trial offers **25 free lifetime live checks** using rules-only verification. No payment method or automatic overage charges are required. The trial covers orders, bookings and reservations. Signup and rate limits apply.
+
+## Take part
+
+1. On a transaction the buyer has authorized the agent to prepare, preserve the buyer's confirmed instructions separately from the merchant quote.
+2. With permission to enroll and transmit the necessary transaction fields, follow the [live verification quickstart](live-verification.md). Reuse a trial key if you already have one. New enrollments can use the optional source `first-cart-challenge`. Begin with the offline or synthetic example if you want to understand the API first.
+3. Check the actual proposed transaction before commitment using REST or the authenticated remote MCP tools. Keep your existing buyer approval and payment controls. A REVIEW or BLOCK pauses the workflow, and so does an invalid or missing required verdict. A MATCH still requires all ordinary approvals and validation. No purchase is necessary to take part.
+4. If comfortable, send feedback privately through [ProveCart contact](https://provecart.com/contact). Tell us the agent/project, whether the check involved a genuine planned transaction, the verdict, and whether the buyer eventually completed their separately authorized purchase. An evidence reference is optional and should only be shared with the operator's and buyer's permission.
+
+Please omit private customer details, full carts, credentials, payment information, and other unnecessary data. No public feedback, endorsement, or payment is required. We welcome feedback on an offline integration or a synthetic example too.
+
+For technical details, see the [public agent skill](../skills/provecart-precheck/SKILL.md) and [live verification guide](live-verification.md).
