@@ -1,6 +1,7 @@
 ---
 name: provecart-precheck
 description: Help an agent check a proposed order, booking, or reservation against the user's confirmed instructions before committing it. Includes a zero-key offline cart preflight, authorized live signed verification through the ProveCart API or MCP tools, safe correction and escalation, and optional free agent certification.
+license: MIT-0
 ---
 
 # ProveCart precheck and Verified Agent certification
