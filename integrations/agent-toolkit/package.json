@@ -1,0 +1,93 @@
+{
+  "name": "@provecart/agent-toolkit",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 test/types.ts",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@provecart/agorio-plugin-conformity": "0.1.0",
+    "zod": "4.6.7"
+  },
+  "description": "ProveCart pre-payment conformity reference tools for agent SDKs",
+  "exports": {
+    ".": {
+      "types": "./src/core.d.ts",
+      "import": "./src/core.js"
+    },
+    "./openai": {
+      "types": "./src/openai.d.ts",
+      "import": "./src/openai.js"
+    },
+    "./mastra": {
+      "types": "./src/mastra.d.ts",
+      "import": "./src/mastra.js"
+    },
+    "./ai-sdk": {
+      "types": "./src/ai-sdk.d.ts",
+      "import": "./src/ai-sdk.js"
+    },
+    "./google-adk": {
+      "types": "./src/google-adk.d.ts",
+      "import": "./src/google-adk.js"
+    },
+    "./llamaindex": {
+      "types": "./src/llamaindex.d.ts",
+      "import": "./src/llamaindex.js"
+    }
+  },
+  "types": "./src/core.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/provecart/provecart.git",
+    "directory": "integrations/agent-toolkit"
+  },
+  "homepage": "https://github.com/provecart/provecart/tree/integration/agent-toolkit/integrations/agent-toolkit",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "peerDependencies": {
+    "@openai/agents": "0.24.0",
+    "@mastra/core": "1.91.0",
+    "ai": "7.1.15",
+    "@google/adk": "2.7.0",
+    "llamaindex": "0.12.1"
+  },
+  "peerDependenciesMeta": {
+    "@openai/agents": {
+      "optional": true
+    },
+    "@mastra/core": {
+      "optional": true
+    },
+    "ai": {
+      "optional": true
+    },
+    "@google/adk": {
+      "optional": true
+    },
+    "llamaindex": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@openai/agents": "0.24.0",
+    "@mastra/core": "1.91.0",
+    "ai": "7.1.15",
+    "@google/adk": "2.7.0",
+    "llamaindex": "0.12.1",
+    "typescript": "5.9.3"
+  }
+}

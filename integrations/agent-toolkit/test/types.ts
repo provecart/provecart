@@ -1,0 +1,17 @@
+import { Agent as OpenAIAgent } from '@openai/agents';
+import { Agent as MastraAgent } from '@mastra/core/agent';
+import { ToolLoopAgent } from 'ai';
+import { LlmAgent } from '@google/adk';
+import { createOpenAIPaymentTool } from '../src/openai.js';
+import { createMastraPaymentTool } from '../src/mastra.js';
+import { createAISDKPaymentTool } from '../src/ai-sdk.js';
+import { createGoogleADKPaymentTool } from '../src/google-adk.js';
+import { createLlamaIndexPaymentTool } from '../src/llamaindex.js';
+import type { GuardedPaymentConfig } from '../src/core.js';
+declare const config:GuardedPaymentConfig;
+new OpenAIAgent({name:'fixture',tools:[createOpenAIPaymentTool(config)]});
+new MastraAgent({id:'fixture',name:'fixture',instructions:'fixture',model:'openai/gpt-4o',tools:{submit_payment:createMastraPaymentTool(config)}});
+new ToolLoopAgent({model:'openai/gpt-4o',tools:{submit_payment:createAISDKPaymentTool(config)}});
+new LlmAgent({name:'fixture',model:'gemini-2.5-flash',tools:[createGoogleADKPaymentTool(config)]});
+const llama = createLlamaIndexPaymentTool(config);
+void llama;
