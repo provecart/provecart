@@ -1,1 +1,9 @@
-{"$schema":"https://context7.com/schema/context7.json","description":"Pre-payment verification for agent commerce (signed MATCH / REVIEW / BLOCK verdicts with correction payloads) and ProveCart Verified Agent — a free certification exam for AI agents: keyless signup, live exam graded on the agent's own decisions, public scoreboard, signed credentials.","excludeFiles":[],"excludeFolders":[],"folders":[],"previousVersions":[],"projectTitle":"ProveCart"}
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "description": "Pre-payment verification for agent commerce (signed MATCH / REVIEW / BLOCK verdicts and correction payloads), 25 free lifetime live checks via authorized self-service agent onboarding, and a free certification exam with a public scoreboard and signed credentials.",
+  "excludeFiles": [],
+  "excludeFolders": [],
+  "folders": [],
+  "previousVersions": [],
+  "projectTitle": "ProveCart"
+}
