@@ -1,0 +1,42 @@
+{
+  "name": "@provecart/agorio-plugin-conformity",
+  "version": "0.1.0",
+  "description": "Fail-closed pre-payment conformity middleware for Agorio shopping agents",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@agorio/sdk": "^0.9.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js"
+  },
+  "keywords": [
+    "agorio",
+    "provecart",
+    "agentic-commerce",
+    "checkout",
+    "governance"
+  ],
+  "license": "MIT",
+  "author": "ProveCart",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/provecart/provecart.git",
+    "directory": "integrations/agorio"
+  }
+}
