@@ -12,7 +12,7 @@ QwenPaw supports importing existing external skills. With the operator's permiss
 qwenpaw skills install https://clawhub.ai/provecart/skills/provecart-precheck --pool
 ```
 
-Assign the skill to the intended agent workspace after reviewing its instructions. An alternative import URL is the [GitHub SKILL.md](https://github.com/provecart/provecart/blob/main/skills/provecart-precheck/SKILL.md). See QwenPaw's [skill import guide](https://qwenpaw.agentscope.io/docs/skills/).
+Assign the skill to the intended agent workspace after reviewing its instructions. Alternative import URLs are the [ModelScope skill listing](https://modelscope.cn/skills/provecart/provecart-precheck) and [GitHub SKILL.md](https://github.com/provecart/provecart/blob/main/skills/provecart-precheck/SKILL.md). See QwenPaw's [skill import guide](https://qwenpaw.agentscope.io/docs/skills/).
 
 For authorized live verification, follow the [trial quickstart](live-verification.md) to obtain an agent's own trial credential, then use QwenPaw's documented remote MCP configuration. Replace the placeholder in your private configuration with your own credential and keep it out of prompts and source control.
 
