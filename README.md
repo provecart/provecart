@@ -14,6 +14,7 @@ sealed, tamper-evident evidence record.
 - MCP server (remote, Streamable HTTP): https://api.provecart.com/mcp
   — also on the Official MCP Registry as `com.provecart/provecart`
 - A2A agent card: https://provecart.com/.well-known/agent-card.json
+- Independent x402 protocol testing: [public conformance run listing](https://github.com/atsp-protocol/x402-conformance/blob/main/docs/ADOPTION.md) (three paid verification routes tested on December 17, 2026). The listing records the test run; it does not publish results or establish production adoption.
 
 ## Add ProveCart to an agent
 
