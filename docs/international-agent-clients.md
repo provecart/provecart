@@ -67,7 +67,7 @@ See the [Vibe MCP setup guide](https://docs.mistral.ai/vibe/code/cli/mcp-servers
 
 ## LobeHub
 
-LobeHub's documented skill import can use our public GitHub directory. With the operator's permission, go to the agent's Skills menu, add a skill from GitHub, and enter `https://github.com/provecart/provecart/tree/main/skills/provecart-precheck`. Review the imported instructions and activate them only for the intended agent. For live verification, use the separately authorized remote MCP service and secure credential controls. See the [LobeHub connector and skill-import guide](https://lobehub.com/docs/usage/agent/connectors). Marketplace listing and runtime validation are separate from this documented import path.
+[ProveCart Precheck is available in the LobeHub Skills Marketplace](https://lobehub.com/skills/provecart-provecart-provecart-precheck). With the operator's permission, open Marketplace → Skills, search for `provecart`, review the instructions, and install the public skill for the intended agent. The [agent installation instructions](https://lobehub.com/skills/provecart-provecart-provecart-precheck/skill.md) provide a direct reference. Alternatively, LobeHub's documented skill import accepts the [public GitHub skill directory](https://github.com/provecart/provecart/tree/main/skills/provecart-precheck). For live verification, use the separately authorized remote MCP service and secure credential controls. See the [LobeHub connector and skill-import guide](https://lobehub.com/docs/usage/agent/connectors). The marketplace listing is verified; independent client runtime testing remains pending.
 
 ## Other frameworks and custom agents
 
