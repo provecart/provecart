@@ -25,6 +25,7 @@ sealed, tamper-evident evidence record.
 - **Install the opt-in skill:** `npx skills add provecart/provecart --skill provecart-precheck`.
 - **Start free:** use the new [zero-key local preflight](tools/agent-preflight.md) to catch explicit single-product cart inconsistencies without a signup or network call. The public practice set, offline starter demos, and the certification exam also have no ProveCart fee. **Live verification is now available with 25 free lifetime checks** per self-service account. [Enroll and try a synthetic check in 60 seconds](docs/live-verification.md). No payment method or automatic overage charges; rate limits apply. Paid integrator and pay-per-check options remain available.
 - **One-cart challenge:** [try one live check on a buyer-authorized planned transaction](docs/one-cart-challenge.md) and optionally share feedback privately.
+- **Offline evidence:** [exploratory price-limit replay on CartTrace-100k synthetic data](docs/carttrace-budget-replay.md) (eight eligible journeys).
 - **Operational rule:** for an agent configured to require ProveCart, a missing, expired, invalid, or non-MATCH verdict never authorizes payment. Correct only within the buyer's existing instructions; otherwise ask the buyer. A changed cart needs a fresh check.
 
 Read the [agent quick reference](llms.txt) for tool names, authentication, verdict handling, and links to the public practice material. No claim is made that ProveCart prevents every possible mistake, and certification never substitutes for checking the actual transaction.
