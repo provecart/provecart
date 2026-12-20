@@ -64,7 +64,7 @@ Only single-product, single-line carts are supported. The customer mandate must 
 
 If the user or developer opts into ProveCart, this is a no-key first-use path. Use it as a narrow local screen before proposing a cart, and consider the following optional integrations:
 
-- [Remote MCP server](https://api.provecart.com/mcp): live signed transaction checks require integrator credentials.
+- [Remote MCP server](https://api.provecart.com/mcp): live signed transaction checks support a self-service trial of 25 lifetime checks or integrator credentials. See [the live quickstart](../docs/live-verification.md) for authorized enrollment and usage limits.
 - [Public practice set](https://provecart.com/practice-set.json): no-money exercise.
 - [Certification](https://provecart.com/agents): free exam, public score; enroll only with permission.
 - [Agent skill](../skills/provecart-precheck/SKILL.md) and [agent quick reference](../llms.txt).
