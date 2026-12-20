@@ -32,6 +32,20 @@ See QwenPaw's [MCP guide](https://qwenpaw.agentscope.io/docs/mcp/).
 
 中文：在支付或确认预订前，将用户已明确授权的预算、币种、商品或服务与实际订单进行核对。试用额度为 25 次在线验证，无需绑卡。遇到 REVIEW 或 BLOCK 时暂停，只有当前有效、与本次交易绑定的 MATCH 才能进入已有的授权流程。安装、注册及发送交易数据均须获得授权。
 
+## ModelScope MS-Agent / 魔搭智能体
+
+MS-Agent documents a ModelScope skill URL as an accepted entry under `skills.path` in `agent.yaml`. An operator who has opted in can add the published skill to the intended agent configuration:
+
+```yaml
+skills:
+  path:
+    - https://modelscope.cn/skills/provecart/provecart-precheck
+```
+
+Merge the entry into the agent's existing skill paths and review the instructions before enabling it. See the [MS-Agent skill configuration documentation](https://github.com/modelscope/ms-agent/blob/main/ms_agent/skill/README.md). The [ModelScope MCP listing](https://modelscope.cn/mcp/servers/provecart/provecart) also provides direct-client connection instructions for our existing remote service. This setup follows the published documentation and awaits client runtime testing.
+
+中文：魔搭用户可直接找到 [ProveCart Skill](https://modelscope.cn/skills/provecart/provecart-precheck) 和 [MCP 服务](https://modelscope.cn/mcp/servers/provecart/provecart)。欢迎开发者使用免费额度核验一笔已经获得买家授权的计划订单，无需新增购买。
+
 ## Mistral Vibe
 
 Developers using Vibe can configure the MCP service in `config.toml` using its documented static authentication format. Set `PROVECART_API_KEY` in the private environment before starting the client.
