@@ -1,7 +1,7 @@
 # ProveCart conformity plugin for Agorio
 
 Reference implementation for Agorio's `EnterprisePlugin` interface, targeting the
-0.9.x SDK. **Unpublished contribution candidate**; package name is proposed.
+0.9.x SDK. Version 0.1.0 is a community contribution candidate, not an official Agorio listing or production certification.
 
 Agorio's governance hooks can stop `submit_payment` before a merchant checkout
 completes. ProveCart adds a different check from spending caps and manual approvals:
@@ -20,7 +20,11 @@ does the checkout actually match the buyer's previously signed instructions?
 
 ## Integration
 
-After unpacking the source, install the SDK and local plugin in a host project.
+Install the SDK and plugin in a host project (use a local checkout of this directory until the npm package is published):
+
+```sh
+npm install @agorio/sdk@0.9.0 @provecart/agorio-plugin-conformity
+```
 The following is **host integration pseudocode**; the merchant/processor functions
 are application-specific and not implemented by Agorio or this package.
 
@@ -91,19 +95,31 @@ misaligned, or unreconciled quote is never treated as zero or approved.
   fields, and forwards the signed token privately. Cryptographic signature,
   expiry, hold binding and atomic consumption are the payment service's job.
 - No auto-editing of cart or authorization; no payment capture by ProveCart.
-- No live merchant, live API call, or full SDK integration test has been run.
-  The SDK hook/type shape was checked against Agorio's source; tests exercise the
-  real plugin with a mocked PluginContext, verifier and binding service.
+- End-to-end tests use the published Agorio 0.9.0 SDK with its real UCP and ACP mock
+  merchant servers, a local mock HTTP verifier, and a simulated hold-binding
+  boundary. Live ProveCart OpenAPI request fields were checked; no authenticated
+  live verdict or production payment has been tested yet.
 
 ## Tests
 
-Node 20 or newer, no external packages or real credentials required:
+Node 20 or newer. Unit tests and end-to-end tests are offline after installing
+public test dependencies; no payment credentials or real customer data required.
 
 ```sh
+npm ci
 npm run check
+npm run typecheck
 npm test
+npm audit
 npm pack --dry-run
 ```
+
+27 automated tests (13 unit tests and 14 actual SDK UCP/ACP mock-merchant tests).
+For a verification-only authenticated smoke test, provide an authorized test
+account API key in `PROVECART_TEST_API_KEY` using your shell or secret manager,
+set `PROVECART_ALLOW_LIVE_TEST=1`, then run `npm run test:live`. This creates synthetic
+mandates and sealed records and may use the key's quota; it never attempts payment.
+Do not use real customer information or publish credentials.
 
 References:
 
