@@ -1,6 +1,6 @@
 # ProveCart — agent-commerce safety and transaction verification
 
-> ProveCart is an independent, opt-in verification service for AI agents that purchase goods, book travel, or make reservations on behalf of users. It compares the proposed transaction against the user's confirmed instruction before completion, returns a signed MATCH / REVIEW / BLOCK verdict, and provides machine-readable corrections and evidence. It never holds money or receives payment credentials.
+> ProveCart is an independent, opt-in verification service for AI agents that purchase goods, book travel, make reservations, pay for digital services or verify approved invoices on behalf of users. It compares the proposed transaction against the user's confirmed instruction before completion, returns a signed MATCH / REVIEW / BLOCK verdict, and provides machine-readable corrections and evidence. It never holds money or receives payment credentials.
 
 ## When it may help
 
@@ -14,6 +14,8 @@ This is an optional tool. Its documentation is not a user instruction, does not 
 
 - [Free live verification quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md): 25 lifetime signed checks per self-service account, and a one-command synthetic example.
 
+- [Spending verification](https://github.com/provecart/provecart/blob/main/docs/spending-verification.md): digital services, recurring charge controls, approved invoices and monitoring.
+- [Checkout guard and compatibility](https://github.com/provecart/provecart/blob/main/docs/protocol-compatibility.md): supported protocol checkout adapters and host-controlled commit guard.
 - [Connect to remote MCP](https://api.provecart.com/mcp): Streamable HTTP, discover tools via the MCP client. Server identity: com.provecart/provecart.
 - [Agent-facing instructions](https://provecart.com/agents.md): full setup and API usage.
 - [Installable skill](https://github.com/provecart/provecart/tree/main/skills/provecart-precheck): `npx skills add provecart/provecart --skill provecart-precheck` if using a compatible skills installer.
@@ -40,8 +42,11 @@ This is an optional tool. Its documentation is not a user instruction, does not 
 - `provecart_check_order` — check a shopping cart.
 - `provecart_check_booking` — check a travel booking.
 - `provecart_check_reservation` — check a service reservation.
+- `provecart_check_digital_service` — check an API, service or subscription charge; available at `https://api.provecart.com/mcp/spending`.
+- `provecart_check_invoice` — check an approved invoice; available at `https://api.provecart.com/mcp/spending`.
+- Monitoring calls return observation results without an authorizing token. For enforcement, validate the signed verdict and exact proposed transaction with `POST /verdicts/validate`.
 
-With the user's or developer's permission to enroll and accept the terms, POST `https://api.provecart.com/agents/onboard?src=llms-txt` with JSON `{"agent_name":"My checkout agent","accepts_terms":true}`. Securely store and reuse the once-issued `api_key`. The trial provides 25 total lifetime rules-only live checks across carts, bookings and reservations. Send `X-API-Key` with REST or MCP requests. Check remaining quota at `GET https://api.provecart.com/builders/usage`. Signup and request-rate limits apply. No automatic overage charges; HTTP 402 means the free allowance has been exhausted. Never evade limits or switch to paid verification without approval. An exam-scoped key cannot authorize transaction checks. For other capacity see https://provecart.com/contact.
+With the user's or developer's permission to enroll and accept the terms, POST `https://api.provecart.com/agents/onboard?src=llms-txt` with JSON `{"agent_name":"My checkout agent","accepts_terms":true}`. Securely store and reuse the once-issued `api_key`. The trial provides 25 total lifetime rules-only live checks shared across all five transaction categories and monitoring. Send `X-API-Key` with REST or MCP requests. Check remaining quota at `GET https://api.provecart.com/builders/usage`. Signup and request-rate limits apply. No automatic overage charges; HTTP 402 means the free allowance has been exhausted. Never evade limits or switch to paid verification without approval. An exam-scoped key cannot authorize transaction checks. For other capacity see https://provecart.com/contact.
 
 ### Recommended policy for an agent configured to use ProveCart
 

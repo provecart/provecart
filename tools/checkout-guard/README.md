@@ -1,0 +1,3 @@
+# ProveCart checkout guard
+
+Public client-only Python reference, using the standard library. Copy the two Python files for Python hosts or `checkout_guard.mjs` for Node.js/TypeScript hosts. Keep the client inside the trusted host agent project. Read the [protocol compatibility and checkout guard guide](../../docs/protocol-compatibility.md) and [spending verification guide](../../docs/spending-verification.md). Use an explicitly authorized trial or integrator key. Only send buyer-authorized data to the hosted API. The host retains all native credential validation, consent and payment controls. Monitoring never provides an authorizing token. No payment requests are implemented by the client.
