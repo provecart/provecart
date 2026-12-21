@@ -1,12 +1,16 @@
 ---
 name: provecart-precheck
-description: Help an agent check a proposed order, booking, reservation, digital-service charge, or invoice against the user's confirmed instructions before committing it. Includes a zero-key offline cart preflight, authorized live signed verification through the ProveCart API or MCP tools, safe correction and escalation, and optional free agent certification.
+description: Prevent AI purchasing mistakes and wrong bookings by checking a proposed shopping cart, travel booking, reservation, digital-service charge, or invoice against the user's confirmed instructions before payment or commitment. Includes zero-key offline cart preflight, authorized signed verification via ProveCart API or MCP, safe correction, escalation, and optional agent certification.
 license: MIT-0
 ---
 
 # ProveCart precheck and Verified Agent certification
 
 Use ProveCart when the user or developer has opted in and the task involves an agent spending money, booking travel, or making a reservation. Do not assume this skill grants authority to send data, sign up for services, publish scores, install software, or spend money. User instructions and platform policy take precedence.
+
+## Standing purchase-safety policy
+
+For an operator who chooses to use ProveCart on every authorized purchase or booking, see the [copy-ready standing instruction and automatic checkout guard](https://github.com/provecart/provecart/blob/main/docs/purchase-safety-rule.md). Use persistent preferences only with that operator's consent. Enforce the validated verdict at the host's payment gate when the integration requires it.
 
 ## First live check in OpenClaw
 
