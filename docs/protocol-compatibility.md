@@ -43,6 +43,36 @@ Primary specifications: [AP2](https://github.com/google-agentic-commerce/AP2/blo
 
 - **Hermes:** use [the existing Hermes first-check guide](hermes-first-check.md) for shopping, travel and reservations. For digital services and invoices, add `https://api.provecart.com/mcp/spending` as a separate remote MCP server, with the same private `X-API-Key`. Use `provecart_check_digital_service` or `provecart_check_invoice`. The host retains the final action guard.
 - **OpenAI Agents SDK:** expose a read/verification tool for retrieving a proposal and a separate host-controlled payment function. In the payment function, call `guarded_commit` with a trusted subject accessor and existing buyer approval and payment lock. The agent may request a check or a correction, but receives no ability to bypass the host gate. The callable also supports non-LLM workflows.
-- **Vercel AI SDK / Node.js:** copy [`checkout_guard.mjs`](../tools/checkout-guard/checkout_guard.mjs) into the trusted server-side project, then import `createCheckoutGuard`. Under the existing transaction lock, use `const check = createCheckoutGuard(process.env.PROVECART_API_KEY); const decision = await check('cart', currentApprovedProposal, attemptId);`. Require `decision.permit === true`, an unchanged current subject and all native buyer approvals before invoking the host’s idempotent payment callback. The client handles verification, token validation, timeouts and redirect refusal. See [spending verification](spending-verification.md) for category-specific routes and payload shapes.
+- **Vercel AI SDK / Node.js:** copy [`checkout_guard.mjs`](../tools/checkout-guard/checkout_guard.mjs) into the trusted server-side project, and use `guardedCommit` with `createCheckoutGuard` inside the host's existing payment tool. The wrapper invokes the host's idempotent payment callback only for an unexpired, validated MATCH against the unchanged buyer-approved proposal. A missing result, changed checkout, withdrawn approval or outage closes the gate. See the copy-ready example below.
 
 These examples are developer integration building blocks. A real transaction requires the agent operator's authorization, native credentials and buyer consent. No actual payment is initiated by the examples.
+
+
+### Automatic Node.js payment boundary
+
+```js
+import { createCheckoutGuard, guardedCommit } from './checkout_guard.mjs';
+
+const check = createCheckoutGuard(process.env.PROVECART_API_KEY);
+
+// Each function is implemented by your existing trusted checkout system.
+// withLock must hold the same transaction lock throughout verification and commit.
+const result = await guardedCommit({
+  check,
+  kind: 'cart',
+  attemptId, // stable host idempotency ID for the unchanged proposed checkout
+  readSubject: () => checkout.readFinalProposal(),
+  authorized: proposal => checkout.hasBuyerApproval(proposal),
+  withLock: work => checkout.withTransactionLock(work),
+  commit: (proposal, attemptId) => checkout.commitAuthorizedProposal(proposal, attemptId),
+});
+if (!result.permit) {
+  // Do not invoke payment. Safely correct, verify again, or request approval.
+}
+```
+
+The sample requires the host to provide its own authenticated proposal accessor,
+approval predicate, transaction lock and idempotent commit implementation. To
+rehearse safely, replace the commit callback with a no-op and run synthetic
+mutations before enabling enforcement. Keep the key in host secret storage.
+Never retry a failed payment callback without reconciling the original attempt.
