@@ -96,7 +96,7 @@ Restart or reconnect the client using its normal workflow and confirm the three 
 
 If you already use another MCP provider, keep its configuration separate. The verification tool should receive only the independently confirmed buyer instruction and the necessary authorized proposed transaction fields. Do not copy unrelated account data, customer records or payment credentials from other connectors. Start with the [one-call synthetic example](live-verification.md#one-mcp-call-with-an-existing-key-no-repository-checkout). For a real planned purchase, preserve the agent's existing approval/payment controls and request a current, authentic, transaction-bound verdict before completing it.
 
-For a copy-ready, two-check example validated using the Hermes MCP library version, see [the Hermes first-check guide](hermes-first-check.md). For free integration assistance and an optional one-real-transaction pilot, see the [pilot support thread](https://github.com/provecart/provecart/issues/1).
+CorpusIQ also independently reviewed and published the [runnable Hermes transaction verification example](https://docs.corpusiq.io/examples/hermes-provecart-cart-verification) on December 21, 2026. For an existing Hermes operator, the [first live check instructions](hermes-first-check.md#first-live-check-for-an-existing-hermes-agent) include a copy-ready request for one already-authorized planned transaction. The [Hermes first-check guide](hermes-first-check.md) also includes the synthetic two-check example validated using the Hermes MCP library version. For free integration assistance and an optional one-real-transaction pilot, see the [pilot support thread](https://github.com/provecart/provecart/issues/1).
 
 ## Other frameworks and custom agents
 
