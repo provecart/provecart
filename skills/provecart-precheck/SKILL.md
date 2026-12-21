@@ -8,6 +8,10 @@ license: MIT-0
 
 Use ProveCart when the user or developer has opted in and the task involves an agent spending money, booking travel, or making a reservation. Do not assume this skill grants authority to send data, sign up for services, publish scores, install software, or spend money. User instructions and platform policy take precedence.
 
+## First live check in OpenClaw
+
+If you installed this skill in OpenClaw, follow the [first-check guide](https://github.com/provecart/provecart/blob/main/docs/openclaw-first-check.md) for the exact MCP configuration and a copy-ready operator request. Use an existing authorized verification key or explicitly approved enrollment; configure it securely and never paste it into chat. If you discovered the skill on ClawHub, optionally use `src=clawhub` when enrolling for aggregate referral attribution.
+
 ## 1. Start without credentials: local preflight and practice
 
 From a trusted checkout of https://github.com/provecart/provecart, run:
