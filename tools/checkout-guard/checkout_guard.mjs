@@ -2,6 +2,7 @@
  *  The host authenticates checkout, obtains buyer consent, retains its lock and
  *  passes the exact proposal to its own idempotent payment flow.
  */
+import { isDeepStrictEqual } from 'node:util';
 const api = 'https://api.provecart.com';
 const checks = {
   cart: '/verify', booking: '/verify-booking', reservation: '/verify-reservation',
@@ -47,4 +48,31 @@ export function createCheckoutGuard(apiKey, transport = undefined) {
       return denied;
     }
   };
+}
+
+/** Hosts use their existing transaction lock and idempotent payment callback.
+ * The verifier and payment receive the exact same unchanged checkout snapshot.
+ * Exceptions from commit are deliberately surfaced for host reconciliation.
+ */
+export async function guardedCommit({ check, kind, readSubject, authorized, commit, withLock, attemptId }) {
+  const denied = { permit: false, verdict: 'REVIEW' };
+  return withLock(async () => {
+    let snapshot, decision;
+    try {
+      if (typeof attemptId !== 'string' || !attemptId) return denied;
+      snapshot = structuredClone(await readSubject());
+      if (!await authorized(structuredClone(snapshot))) return { ...denied, reason: 'host authorization absent' };
+      decision = await check(kind, structuredClone(snapshot), attemptId, 'enforce');
+      if (decision?.permit !== true || decision.verdict !== 'MATCH') return { ...denied, ...decision, permit: false };
+      if (!isDeepStrictEqual(await readSubject(), snapshot) || !await authorized(structuredClone(snapshot))) {
+        return { ...denied, reason: 'checkout or approval changed' };
+      }
+      if (!Number.isFinite(Date.parse(decision.expires_at)) || Date.parse(decision.expires_at) <= Date.now()) {
+        return { ...denied, reason: 'verification expired' };
+      }
+    } catch {
+      return denied;
+    }
+    return { ...decision, outcome: await commit(snapshot, attemptId) };
+  });
 }
