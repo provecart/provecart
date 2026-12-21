@@ -98,6 +98,10 @@ If you already use another MCP provider, keep its configuration separate. The ve
 
 CorpusIQ also independently reviewed and published the [runnable Hermes transaction verification example](https://docs.corpusiq.io/examples/hermes-provecart-cart-verification) on December 21, 2026. For an existing Hermes operator, the [first live check instructions](hermes-first-check.md#first-live-check-for-an-existing-hermes-agent) include a copy-ready request for one already-authorized planned transaction. The [Hermes first-check guide](hermes-first-check.md) also includes the synthetic two-check example validated using the Hermes MCP library version. For free integration assistance and an optional one-real-transaction pilot, see the [pilot support thread](https://github.com/provecart/provecart/issues/1).
 
+## OpenBot
+
+Use OpenBot's existing custom remote MCP app to connect the ProveCart verification service with an authorized API key. The [OpenBot integration guide](openbot-integration.md) includes the connection details and a copy-ready request to verify a planned transaction before payment.
+
 ## Other frameworks and custom agents
 
 For a client supporting remote MCP Streamable HTTP with custom request headers, use `https://api.provecart.com/mcp` and `X-API-Key` with the agent's authorized trial key. Builders can discover the published tool schemas and enable only the transaction tools they need. See the [Haystack MCPToolset documentation](https://docs.haystack.deepset.ai/docs/3.4/mcptoolset), [Qwen-Agent](https://github.com/QwenLM/Qwen-Agent), [MS-Agent](https://github.com/modelscope/ms-agent), and [smolagents](https://github.com/huggingface/smolagents) for their own tool integration options. REST callers can use the [OpenAPI schema](https://api.provecart.com/openapi.json).
