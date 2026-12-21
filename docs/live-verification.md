@@ -91,6 +91,121 @@ Expected verdict: **BLOCK**, because the known all-in total of $55 exceeds the $
 
 Keep your normal approval and payment flow. A successful tool response is insufficient by itself: confirm the signed verdict is current, authentic and bound to the exact proposed transaction. `REVIEW`, `BLOCK`, tool errors and unverifiable verdicts pause the transaction. For bookings and reservations, use the corresponding tool exposed by `tools/list`.
 
+## Travel and reservation examples
+
+Use the transaction-only remote MCP endpoint `https://api.provecart.com/mcp/provecart` if you only need the three transaction tools. It uses the same authorized `X-API-Key` and shares the same trial allowance. Existing integrations using `/mcp` continue to work. The [OpenAPI contract](https://api.provecart.com/openapi.json) describes REST endpoints, the required API-key header, and verification response and error shapes.
+
+These examples are synthetic. Replace every `TRAVEL_DATE` with the same actual future date (`YYYY-MM-DD`) and `AUTHORIZATION_EXPIRY` with a near-term UTC ISO 8601 timestamp chosen within the buyer's authorization. Each authenticated example consumes one free check. No checkout or reservation is created by a verification request.
+
+### Travel booking (`provecart_check_booking`)
+
+**Traveler input:** the mandate contains traveler objects with `name` fields; the proposed booking contains a list of traveler-name strings. Use actual identification-form names only when necessary and authorized. Include the known itinerary and all-in price.
+
+```json
+{
+  "mandate": {
+    "user_id": "synthetic-demo",
+    "travelers": [
+      {
+        "name": "Synthetic Traveller"
+      }
+    ],
+    "origin": {
+      "airport": "SFO"
+    },
+    "destination": {
+      "airport": "JFK"
+    },
+    "departure_date": "TRAVEL_DATE",
+    "cabin": "economy",
+    "max_connections": 0,
+    "max_total_price": 500,
+    "currency": "USD",
+    "merchant_allowlist": [
+      "travel.example.com"
+    ],
+    "expires_at": "AUTHORIZATION_EXPIRY"
+  },
+  "booking": {
+    "merchant": {
+      "name": "Example Travel",
+      "domain": "travel.example.com"
+    },
+    "travelers": [
+      "Synthetic Traveller"
+    ],
+    "legs": [
+      {
+        "carrier": "XX",
+        "flight_number": "XX100",
+        "from_airport": "SFO",
+        "to_airport": "JFK",
+        "depart_at": "TRAVEL_DATET08:00:00-08:00",
+        "arrive_at": "TRAVEL_DATET16:30:00-05:00"
+      }
+    ],
+    "fare": {
+      "cabin": "economy",
+      "refundability": "refundable",
+      "change_fee": 0
+    },
+    "price": {
+      "total": 440,
+      "base_fare": 400,
+      "taxes": 30,
+      "carrier_fees": 10,
+      "ancillaries": 0
+    },
+    "currency": "USD"
+  }
+}
+```
+
+For REST, POST the `mandate` object to `/booking-mandates`; then POST the `booking` object plus `mandate_id` from the returned mandate to `/verify-booking`. Expected synthetic verdict: MATCH. A different destination, date, traveler, fare term or excess total requires a check before any existing approval or payment flow can continue.
+
+### Service reservation (`provecart_check_reservation`)
+
+```json
+{
+  "mandate": {
+    "user_id": "synthetic-demo",
+    "service_description": "Table reservation",
+    "provider_name": "Example Restaurant",
+    "date": "TRAVEL_DATE",
+    "time": "19:00",
+    "party_size": 2,
+    "name_on_reservation": "Synthetic Diner",
+    "max_deposit": 20,
+    "max_total_price": 100,
+    "currency": "USD",
+    "merchant_allowlist": [
+      "restaurant.example.com"
+    ],
+    "expires_at": "AUTHORIZATION_EXPIRY"
+  },
+  "reservation": {
+    "merchant": {
+      "name": "Example Restaurant",
+      "domain": "restaurant.example.com"
+    },
+    "provider_name": "Example Restaurant",
+    "date": "TRAVEL_DATE",
+    "time": "19:00",
+    "party_size": 2,
+    "name_on_reservation": "Synthetic Diner",
+    "deposit_amount": 10,
+    "total_amount": 80,
+    "currency": "USD"
+  }
+}
+```
+
+For REST, POST the `mandate` object to `/reservation-mandates`; then POST the `reservation` object plus the returned `mandate_id` to `/verify-reservation`. Expected synthetic verdict: MATCH. Wrong party size, time, provider or excessive deposit must pause the flow. Retain your normal confirmation controls.
+
+### Handle the resulting verdict
+
+Treat `record_id`, `verdict_token` and `cart_hash` as the evidence reference, signed verdict and exact transaction binding. `MATCH` with a valid current token, matching transaction and all existing approvals can continue; otherwise pause. `REVIEW` or `BLOCK` may carry structured `corrections`. Resubmit a permitted correction with `previous_record_id` and the appropriate changed flag when applicable. For REST retries of an unchanged body, reuse the same `Idempotency-Key`; a changed body requires a new key. HTTP 401 means the credential is missing/invalid, 403 means insufficient scope, 402 means the free allowance is exhausted, 409 means an idempotency conflict, 422 means request data needs correction, and 429 means rate limited. Never silently charge after free allowance exhaustion.
+
 ## Payment safety
 
 Preserve the user's confirmed instruction independently of merchant data. Submit only the transaction details the user has authorized. Keep payment credentials, passwords, private keys, and unrelated personal information out of verification requests.
