@@ -21,6 +21,18 @@ ChatGPT Custom Instructions, an OpenClaw operator's standing instructions, and a
 
 Use the [local checkout mutation proof](../tools/checkout-mutation-proof/README.md) and [offline preflight](../tools/agent-preflight.md) with synthetic inputs. In the mutation proof, a wrong item, changed amount or currency, or stale verification must never reach the simulated payment callback. This tests the developer's integration behavior. Further live tests require operator approval, an authorized transaction, and the actual connected host.
 
+## Connect from an Agent2Agent (A2A) discovery result
+
+A discovering agent can use a read-only A2A v1.0 `SendMessage` handoff to receive the public onboarding contract and the current MCP or REST integration routes. The handoff does not check a transaction, create an account, issue a verdict or authorize payment.
+
+```sh
+curl -sS https://api.provecart.com/ \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"role":"ROLE_USER","messageId":"provecart-discovery-example","parts":[{"text":"Check an order before payment"}]}}}'
+```
+
+The response contains `result.message` with `status: integration_guidance` in its data part, together with `verification_performed: false`, `payment_authorized: false`, and the operator-authorized onboarding link. HTTP+JSON clients can send the same message object to `POST https://api.provecart.com/message:send`. No credentials or customer information are needed for this discovery call. Reuse an existing authorized verification key if available. If the operator explicitly approves enrollment, the returned URL includes an optional non-personal `src=a2a-discovery` attribution label. All actual transaction checks continue through the existing authenticated API or MCP tools.
+
 ## Agent discovery
 
 - [Agentic Resource Discovery manifest](https://provecart.com/.well-known/ard.json)
