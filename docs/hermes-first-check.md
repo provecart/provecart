@@ -6,7 +6,7 @@ last_updated: "2026-12-21"
 
 # Example: verify an agent-proposed cart before checkout
 
-This example adds a transaction-conformity check to an existing Hermes Agent profile. An operator can use CorpusIQ connectors for authorized read-only business data while a separate ProveCart MCP endpoint checks a proposed cart against the buyer's confirmed instructions. The verifier returns a signed MATCH, REVIEW or BLOCK. The operator's existing checkout, approval and payment flow remains in control.
+This example adds a transaction-conformity check to an existing Hermes Agent profile. The ProveCart MCP endpoint works with Hermes directly, without a CorpusIQ account or installation. Operators who already use CorpusIQ can continue using its connectors for authorized read-only business data while ProveCart checks a proposed cart against the buyer's confirmed instructions. The verifier returns a signed MATCH, REVIEW or BLOCK. The operator's existing checkout, approval and payment flow remains in control.
 
 ## First live check for an existing Hermes agent
 
@@ -26,7 +26,7 @@ A successful live check may occur before the buyer decides to pay. For a volunta
 - Explicit operator authorization to use ProveCart and, for real transaction verification, the buyer's confirmed instruction and permission to submit the necessary proposal fields.
 - An authorized ProveCart trial or integrator key. A free trial includes 25 lifetime rules-only verification checks. It requires no payment method and has no automatic overage charges. The separate exam credential does not grant verification access.
 
-Read the [CorpusIQ connector reference](https://docs.corpusiq.io/hermes/mcp/servers/external/provecart-mcp) and [ProveCart's live verification quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md). Check the current [read-only onboarding terms](https://api.provecart.com/agents/onboard) before enrolling. If the operator has already authorized enrollment and accepted terms, request a trial key according to the quickstart. Optionally use `src=corpusiq` on that enrollment request for aggregate referral attribution. Reuse the existing key if one is already present.
+Read [ProveCart's live verification quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md). CorpusIQ users can also consult the [CorpusIQ connector reference](https://docs.corpusiq.io/hermes/mcp/servers/external/provecart-mcp). Check the current [read-only onboarding terms](https://api.provecart.com/agents/onboard) before enrolling. If the operator has already authorized enrollment and accepted terms, request a trial key according to the quickstart. For optional aggregate referral attribution, use `src=corpusiq` if you discovered ProveCart through CorpusIQ, or `src=hermes` if you discovered it through Hermes directly. Leave the label out if you prefer. Reuse the existing key if one is already present.
 
 ## Add the verification tool to Hermes
 
