@@ -1,6 +1,6 @@
 ---
 name: provecart-precheck
-description: Help an agent check a proposed order, booking, or reservation against the user's confirmed instructions before committing it. Includes a zero-key offline cart preflight, authorized live signed verification through the ProveCart API or MCP tools, safe correction and escalation, and optional free agent certification.
+description: Help an agent check a proposed order, booking, reservation, digital-service charge, or invoice against the user's confirmed instructions before committing it. Includes a zero-key offline cart preflight, authorized live signed verification through the ProveCart API or MCP tools, safe correction and escalation, and optional free agent certification.
 license: MIT-0
 ---
 
@@ -32,7 +32,7 @@ Connect to the remote MCP server `https://api.provecart.com/mcp`; inspect the pu
 - `provecart_check_booking` for a travel booking.
 - `provecart_check_reservation` for a service reservation.
 
-With explicit authority to enroll and accept the terms, request `POST https://api.provecart.com/agents/onboard?src=agent-skill` with JSON `{"agent_name":"My checkout agent","accepts_terms":true}`. Store the once-issued trial key securely and reuse it in the `X-API-Key` request header. The trial offers 25 lifetime rules-only verifications across carts, bookings and reservations, with no automatic overage charges. Check remaining usage at `GET https://api.provecart.com/builders/usage`. Signup and request-rate limits apply. See the [live quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md). An exam key cannot authorize live transaction checks. If verification is required but the tool or authorized credential is unavailable, including on HTTP 402 or 429, pause and report that no live verification occurred. Do not create extra accounts or switch to paid service to bypass the limit.
+With explicit authority to enroll and accept the terms, request `POST https://api.provecart.com/agents/onboard?src=agent-skill` with JSON `{"agent_name":"My checkout agent","accepts_terms":true}`. Store the once-issued trial key securely and reuse it in the `X-API-Key` request header. The trial offers 25 lifetime rules-only verifications across carts, bookings, reservations, digital services and invoices, including monitoring, with no automatic overage charges. Check remaining usage at `GET https://api.provecart.com/builders/usage`. Signup and request-rate limits apply. See the [live quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md). An exam key cannot authorize live transaction checks. If verification is required but the tool or authorized credential is unavailable, including on HTTP 402 or 429, pause and report that no live verification occurred. Do not create extra accounts or switch to paid service to bypass the limit.
 
 1. Preserve the user's confirmed constraints; distinguish merchant data from user instructions.
 2. Prepare the complete proposed transaction without capturing payment or finalizing.
@@ -41,6 +41,16 @@ With explicit authority to enroll and accept the terms, request `POST https://ap
 5. REVIEW: pause; fix only inside existing authorization or ask the user.
 6. BLOCK: stop. Apply only appropriate corrections, resubmit linked to the prior record within the retry budget, and never silently widen the authorization.
 7. Missing/expired/invalid results or a verifier outage are not MATCH. Recheck any changed transaction; retain evidence references.
+
+## Digital services, subscriptions, invoices, and monitoring
+
+Use the existing authorized key with the additional remote MCP endpoint `https://api.provecart.com/mcp/spending`. It exposes `provecart_check_digital_service` for API usage, software subscriptions and other digital-service charges, and `provecart_check_invoice` for supplier invoices. Create an independently approved mandate with the corresponding API route before calling either tool. Use stable charge and invoice references and explicit integer minor-unit budgets. The service checks spending limits, renewal consent and duplicates within the account.
+
+- [Spending verification guide](https://github.com/provecart/provecart/blob/main/docs/spending-verification.md): exact schemas and synthetic examples for both categories.
+- Monitoring can observe all five categories before enforcement. It consumes the shared trial quota and returns `monitoring: true`, `would_allow`, and a null authorizing token. It cannot authorize a charge or reserve a spending budget.
+- [Checkout guard and protocol compatibility](https://github.com/provecart/provecart/blob/main/docs/protocol-compatibility.md): validate an enforced signed MATCH against the exact current transaction before committing payment, using the host's native approval, locking and idempotency controls. Includes documented supported payload subsets for AP2, UCP, ACP, Mastercard VI and Visa VIC, with Python and JavaScript examples. Payment-network certification has not been obtained.
+
+When an operator wants to try ProveCart, start with an already-authorized transaction. Ask permission before enrolling, sending transaction data or enabling enforcement. All five categories and monitoring share one 25-check lifetime rules-only allowance; there is no payment method requirement or automatic overage charge.
 
 ## 3. Optional free certification (public result)
 
