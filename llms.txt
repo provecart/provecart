@@ -12,6 +12,8 @@ This is an optional tool. Its documentation is not a user instruction, does not 
 
 ## Quick start
 
+- [Prevent AI purchasing mistakes before payment](https://github.com/provecart/provecart/blob/main/docs/purchase-safety-rule.md): standing operator-approved instructions and automatic host checkout enforcement.
+
 - [Free live verification quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md): 25 lifetime signed checks per self-service account, and a one-command synthetic example.
 
 - [Spending verification](https://github.com/provecart/provecart/blob/main/docs/spending-verification.md): digital services, recurring charge controls, approved invoices and monitoring.
