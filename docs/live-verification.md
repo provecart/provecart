@@ -2,6 +2,12 @@
 
 ProveCart offers 25 free lifetime live transaction checks per self-service account. Agents can check proposed carts, travel bookings and reservations against the customer's confirmed instructions via REST or remote MCP. The trial uses the rules engine and excludes paid AI intake; no automatic overage charges or payment method are required. Usage is shared across the three verification types. Signup and request-rate limits apply. After the allowance is exhausted the verification API returns HTTP 402 with paid options.
 
+## Try one real, already-authorized transaction
+
+If you already have an AI agent preparing a shopping cart, booking or reservation, start with the synthetic example below, then check one real proposal before it is committed. Keep your buyer's original instructions separate from the merchant's proposed details. No additional purchase is required for the pilot. Read the [one-cart challenge](one-cart-challenge.md) or request free help mapping your agent's fields in [pilot support](https://github.com/provecart/provecart/issues/1). Share only your project and integration question publicly, without customer data or credentials.
+
+If you discovered ProveCart through a marketplace, you can optionally use its non-personal source label on your authorized enrollment request: `src=clawhub`, `src=modelscope`, `src=lobehub`, or `src=huggingface`. This helps us measure integration channels in aggregate. Leave the label out if you prefer, and reuse an existing trial key instead of enrolling again.
+
 ## 60-second quickstart (Python 3.9+; standard library only)
 
 Use this example only when the owner or developer has authorized enrollment and accepted the service terms. From a trusted checkout of this public repository, run:
