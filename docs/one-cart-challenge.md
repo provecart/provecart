@@ -4,6 +4,10 @@ Already building or operating an agent that shops, books travel, or makes reserv
 
 ProveCart's self-service trial offers **25 free lifetime live checks** using rules-only verification. No payment method or automatic overage charges are required. The trial covers orders, bookings and reservations. Signup and rate limits apply.
 
+## Free integration help
+
+If you want help adding a check to your agent's existing purchase approval flow, introduce your project in [the pilot support thread](https://github.com/provecart/provecart/issues/1), or contact us privately. Tell us whether your agent prepares orders, bookings or reservations and where the integration gets stuck. We can help map the public API fields and test an example with synthetic data first. Keep customer details, full carts, credentials and payment data out of public comments.
+
 ## Install the public skill
 
 If your agent supports skills, find ProveCart Precheck on [ClawHub](https://clawhub.ai/provecart/skills/provecart-precheck), [ModelScope](https://modelscope.cn/skills/provecart/provecart-precheck), or [LobeHub](https://lobehub.com/skills/provecart-provecart-provecart-precheck). With the operator's permission, review the skill and install it in the agent's intended workspace. The live trial below uses the same authorized ProveCart API and allowance across clients.
