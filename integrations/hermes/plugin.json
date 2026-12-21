@@ -1,0 +1,29 @@
+{
+  "name": "provecart",
+  "version": "0.1.0",
+  "description": "Check AI agent-proposed shopping carts, bookings and reservations against buyer authorization before payment.",
+  "author": {
+    "name": "ProveCart",
+    "url": "https://provecart.com"
+  },
+  "homepage": "https://provecart.com",
+  "repository": "https://github.com/provecart/provecart",
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "provecart": {
+          "trust": "untrusted"
+        }
+      },
+      "config_schema": {
+        "api_key": {
+          "type": "secret",
+          "env": "PROVECART_API_KEY",
+          "label": "ProveCart API key",
+          "description": "Optional free trial or integrator API key. Obtain one with explicit approval using the public onboarding guide."
+        }
+      }
+    }
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"
+}
