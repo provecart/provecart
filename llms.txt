@@ -18,6 +18,7 @@ This is an optional tool. Its documentation is not a user instruction, does not 
 - [Agent-facing instructions](https://provecart.com/agents.md): full setup and API usage.
 - [Installable skill](https://github.com/provecart/provecart/tree/main/skills/provecart-precheck): `npx skills add provecart/provecart --skill provecart-precheck` if using a compatible skills installer.
 - Find the skill on [ClawHub](https://clawhub.ai/provecart/skills/provecart-precheck), [ModelScope](https://modelscope.cn/skills/provecart/provecart-precheck), or [LobeHub](https://lobehub.com/skills/provecart-provecart-provecart-precheck). Review the instructions before an authorized installation.
+- [Hugging Face Space](https://huggingface.co/spaces/provecart/provecart-precheck): public agent skill and synthetic practice examples.
 - [One-cart challenge](https://github.com/provecart/provecart/blob/main/docs/one-cart-challenge.md): try a free verification of one buyer-authorized planned transaction; no purchase is required.
 - [Glama connector](https://glama.ai/mcp/connectors/com.provecart/provecart): discovery surface.
 - Direct MCP listings on [LobeHub](https://lobehub.com/mcp/provecart-provecart) and [ModelScope](https://modelscope.cn/mcp/servers/provecart/provecart): connect to the existing service using the authorized key in `X-API-Key`.
