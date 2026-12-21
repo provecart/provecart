@@ -1,12 +1,24 @@
 ---
 title: "Verify an agent-proposed cart with Hermes and ProveCart"
 description: "Configure a separate transaction verification MCP server in an existing Hermes profile and exercise a synthetic cart before an authorized checkout."
-last_updated: "2026-12-20"
+last_updated: "2026-12-21"
 ---
 
 # Example: verify an agent-proposed cart before checkout
 
 This example adds a transaction-conformity check to an existing Hermes Agent profile. An operator can use CorpusIQ connectors for authorized read-only business data while a separate ProveCart MCP endpoint checks a proposed cart against the buyer's confirmed instructions. The verifier returns a signed MATCH, REVIEW or BLOCK. The operator's existing checkout, approval and payment flow remains in control.
+
+## First live check for an existing Hermes agent
+
+CorpusIQ independently reviewed and published the working integration example on December 21, 2026. [Read the published CorpusIQ example](https://docs.corpusiq.io/examples/hermes-provecart-cart-verification).
+
+If you already have an authorized Hermes profile with the ProveCart tools connected, you can begin with an existing buyer-approved planned transaction. No new purchase is needed. Use the installation or manual setup below if the connection is missing. With explicit permission to enroll, the same 25 lifetime rules-only checks are available at no charge. Reuse an existing verification key.
+
+Copy the following request into your own Hermes agent when you have a genuine planned transaction that is already authorized for verification:
+
+> Before I commit this existing transaction, compare the merchant's actual proposal with my confirmed instructions using the appropriate ProveCart verification tool. Keep my authorization and the merchant proposal separate. Ask me to clarify missing authority or unknown charges. If you need a key, ask me to configure it securely through the existing profile and obtain separate approval before any enrollment. Use only the minimum authorized transaction data. Show the MATCH, REVIEW or BLOCK verdict and necessary corrections, then stop before payment. Do not make a purchase, widen my budget, enroll automatically or send payment credentials.
+
+A successful live check may occur before the buyer decides to pay. For a voluntary integration report, use the [pilot support thread](https://github.com/provecart/provecart/issues/1) and provide only your project name, transaction category, confirmation that the proposed transaction was authorized, and whether the verification completed. Do not share customer data, credentials, private evidence, or an order or invoice identifier. For a problem with the tool or verdict, include a sanitized description of the failure. There is no requirement to publish results.
 
 ## Prerequisites
 
