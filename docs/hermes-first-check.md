@@ -18,6 +18,12 @@ Read the [CorpusIQ connector reference](https://docs.corpusiq.io/hermes/mcp/serv
 
 ## Add the verification tool to Hermes
 
+### Portable plugin (optional)
+
+The [ProveCart Hermes portable package](https://github.com/provecart/provecart/tree/main/integrations/hermes) provides the public precheck skill and dedicated remote MCP connection together. Install and enable it using the package instructions and configure the optional API key through Hermes' secret setting. Choose one setup path: the portable package or the manual configuration below. Hermes gives a manual server entry precedence if both have the same name.
+
+### Manual configuration
+
 Store the key as `PROVECART_API_KEY` in the active profile's private secret source (for a default profile, the private `~/.hermes/.env` file). Avoid pasting the key into an agent conversation or shared repository.
 
 Merge the following entry with the existing `mcp_servers` mapping in Hermes `config.yaml`. Keep any existing CorpusIQ configuration separate. The dedicated endpoint exposes the three transaction tools.
