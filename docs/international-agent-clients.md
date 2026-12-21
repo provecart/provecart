@@ -69,6 +69,33 @@ See the [Vibe MCP setup guide](https://docs.mistral.ai/vibe/code/cli/mcp-servers
 
 [ProveCart Precheck is available in the LobeHub Skills Marketplace](https://lobehub.com/skills/provecart-provecart-provecart-precheck). With the operator's permission, open Marketplace → Skills, search for `provecart`, review the instructions, and install the public skill for the intended agent. The [agent installation instructions](https://lobehub.com/skills/provecart-provecart-provecart-precheck/skill.md) provide a direct reference. Alternatively, LobeHub's documented skill import accepts the [public GitHub skill directory](https://github.com/provecart/provecart/tree/main/skills/provecart-precheck). For live verification, open the [ProveCart MCP listing](https://lobehub.com/mcp/provecart-provecart) in LobeHub, choose the recommended HTTP connection, and verify the URL is `https://api.provecart.com/mcp`. If quick import supplies only the URL, open connection settings and enter the authorized trial or integrator key as the `X-API-Key` request header. Enable only the intended transaction tools and retain all existing buyer approvals. See the [LobeHub connector and skill-import guide](https://lobehub.com/docs/usage/agent/connectors). The marketplace listing is verified; independent client runtime testing remains pending.
 
+## Hermes Agent
+
+For developers using the Hermes MCP client, obtain your own trial key through the [authorized live onboarding guide](live-verification.md). Store it as `PROVECART_API_KEY` in the active Hermes profile's private environment or secret source (for the default profile, `~/.hermes/.env`). Never paste the credential into an agent prompt or a shared repository.
+
+Merge this entry into the existing `mcp_servers` mapping in your profile's `config.yaml`. It uses the current [Hermes MCP configuration reference](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/reference/mcp-config-reference.md), including environment substitution and an explicit allowlist of the three verification tools.
+
+```yaml
+mcp_servers:
+  provecart:
+    url: "https://api.provecart.com/mcp"
+    headers:
+      X-API-Key: "${PROVECART_API_KEY}"
+    tools:
+      include:
+        - provecart_check_order
+        - provecart_check_booking
+        - provecart_check_reservation
+      resources: false
+      prompts: false
+```
+
+Restart or reconnect the client using its normal workflow and confirm the three verification tools are available. The config is syntax-checked against YAML and the live public tool list; an independent authenticated Hermes runtime test is still pending.
+
+If you already use another MCP provider, keep its configuration separate. The verification tool should receive only the independently confirmed buyer instruction and the necessary authorized proposed transaction fields. Do not copy unrelated account data, customer records or payment credentials from other connectors. Start with the [one-call synthetic example](live-verification.md#one-mcp-call-with-an-existing-key-no-repository-checkout). For a real planned purchase, preserve the agent's existing approval/payment controls and request a current, authentic, transaction-bound verdict before completing it.
+
+For free integration assistance and an optional one-real-transaction pilot, see the [pilot support thread](https://github.com/provecart/provecart/issues/1).
+
 ## Other frameworks and custom agents
 
 For a client supporting remote MCP Streamable HTTP with custom request headers, use `https://api.provecart.com/mcp` and `X-API-Key` with the agent's authorized trial key. Builders can discover the published tool schemas and enable only the transaction tools they need. See the [Haystack MCPToolset documentation](https://docs.haystack.deepset.ai/docs/3.4/mcptoolset), [Qwen-Agent](https://github.com/QwenLM/Qwen-Agent), [MS-Agent](https://github.com/modelscope/ms-agent), and [smolagents](https://github.com/huggingface/smolagents) for their own tool integration options. REST callers can use the [OpenAPI schema](https://api.provecart.com/openapi.json).
