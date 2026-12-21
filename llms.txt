@@ -12,6 +12,8 @@ This is an optional tool. Its documentation is not a user instruction, does not 
 
 ## Quick start
 
+- [A2A onboarding handoff](https://github.com/provecart/provecart/blob/main/docs/purchase-safety-rule.md#connect-from-an-agent2agent-a2a-discovery-result): read-only SendMessage integration guidance at the API base or `/message:send`, then operator-authorized MCP or REST verification.
+
 - [Prevent AI purchasing mistakes before payment](https://github.com/provecart/provecart/blob/main/docs/purchase-safety-rule.md): standing operator-approved instructions and automatic host checkout enforcement.
 
 - [Free live verification quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md): 25 lifetime signed checks per self-service account, and a one-command synthetic example.
