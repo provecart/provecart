@@ -42,6 +42,55 @@ The response provides `api_key`, `scope: "trial"`, `plan.free_checks`, `plan.aut
 
 The certification exam is a separate service and its credential cannot authorize transaction checks.
 
+## One MCP call with an existing key (no repository checkout)
+
+If your host already supports remote MCP with custom authentication headers, connect to `https://api.provecart.com/mcp` using your authorized trial credential in `X-API-Key`. Enroll only with the operator’s explicit consent as described above, and reuse the credential. No local package installation is required.
+
+Open the remote tool `provecart_check_order`. It accepts the separately confirmed mandate and proposed cart together, so an MCP client can perform the first check in one tool call. The arguments below are deliberately synthetic and exceed the buyer’s budget. Replace `REPLACE_WITH_NEAR_TERM_UTC_TIMESTAMP` with a valid future UTC ISO 8601 timestamp such as one hour from the current time. This example consumes one free check if you run it live, without initiating a purchase.
+
+```json
+{
+  "mandate": {
+    "user_id": "synthetic-demo",
+    "item_description": "Wireless headphones",
+    "item_keywords": [
+      "wireless",
+      "headphones"
+    ],
+    "category": "electronics",
+    "max_total_price": 50.0,
+    "max_quantity": 1,
+    "currency": "USD",
+    "merchant_allowlist": [
+      "shop.example.com"
+    ],
+    "expires_at": "REPLACE_WITH_NEAR_TERM_UTC_TIMESTAMP"
+  },
+  "cart": {
+    "merchant": {
+      "name": "Example Shop",
+      "domain": "shop.example.com"
+    },
+    "items": [
+      {
+        "name": "Wireless headphones",
+        "quantity": 1,
+        "unit_price": 55.0
+      }
+    ],
+    "total_price": 55.0,
+    "currency": "USD",
+    "tax": 0.0,
+    "shipping": 0.0,
+    "fees": 0.0
+  }
+}
+```
+
+Expected verdict: **BLOCK**, because the known all-in total of $55 exceeds the $50 ceiling. Do not submit real transaction information until the operator and buyer authorize that use. For your own planned checkout, build the mandate from the independently confirmed customer instruction, and the cart from the actual merchant response. Use accurate prices, currency, quantities and known fees. Unknown charges require clarification; the explicit zero amounts in this synthetic example are known values. Do not silently substitute defaults for unknown real fees.
+
+Keep your normal approval and payment flow. A successful tool response is insufficient by itself: confirm the signed verdict is current, authentic and bound to the exact proposed transaction. `REVIEW`, `BLOCK`, tool errors and unverifiable verdicts pause the transaction. For bookings and reservations, use the corresponding tool exposed by `tools/list`.
+
 ## Payment safety
 
 Preserve the user's confirmed instruction independently of merchant data. Submit only the transaction details the user has authorized. Keep payment credentials, passwords, private keys, and unrelated personal information out of verification requests.
