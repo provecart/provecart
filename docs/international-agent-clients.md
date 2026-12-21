@@ -71,6 +71,8 @@ See the [Vibe MCP setup guide](https://docs.mistral.ai/vibe/code/cli/mcp-servers
 
 ## Hermes Agent
 
+CorpusIQ independently checked ProveCart’s public onboarding endpoint and MCP tool discovery on December 20, 2026, then published the updated [Hermes connector guide](https://docs.corpusiq.io/hermes/mcp/servers/external/provecart-mcp). Their report describes the 25-check free trial, the three transaction tools and the keyless refusal. It records public endpoint testing; authenticated transaction verification remains a separate step for an authorized operator.
+
 For developers using the Hermes MCP client, obtain your own trial key through the [authorized live onboarding guide](live-verification.md). Store it as `PROVECART_API_KEY` in the active Hermes profile's private environment or secret source (for the default profile, `~/.hermes/.env`). Never paste the credential into an agent prompt or a shared repository.
 
 Merge this entry into the existing `mcp_servers` mapping in your profile's `config.yaml`. It uses the current [Hermes MCP configuration reference](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/reference/mcp-config-reference.md), including environment substitution and an explicit allowlist of the three verification tools.
