@@ -137,6 +137,26 @@ $45.00: MATCH
 
 Test evidence (December 20, 2026): MCP 2.3.0 successfully initialized the dedicated endpoint and listed exactly three tools on the live service without a key. The exact example logic was exercised against an isolated local ProveCart service with the endpoint changed to loopback and a synthetic trial credential. Both verdicts returned signed evidence references and exactly two checks were deducted (23 of 25 remaining). The Hermes configuration was checked against its documented YAML keys and allowlist; a full authenticated Hermes agent runtime session was not run.
 
+## Optional spending and invoice verification in Hermes
+
+Add this separate server to the same existing `mcp_servers` mapping to enable the two additional tools alongside the current cart, booking and reservation connection. Use the existing authorized key and keep the original `provecart` entry or enabled plugin.
+
+```yaml
+mcp_servers:
+  provecart_spending:
+    url: "https://api.provecart.com/mcp/spending"
+    headers:
+      X-API-Key: "${PROVECART_API_KEY}"
+    tools:
+      include:
+        - provecart_check_digital_service
+        - provecart_check_invoice
+      resources: false
+      prompts: false
+```
+
+Run `hermes mcp test provecart_spending` for read-only tool discovery. Follow the [spending verification guide](https://github.com/provecart/provecart/blob/main/docs/spending-verification.md) to create an independently approved mandate and verify a proposed digital-service charge, subscription or supplier invoice before payment. Use `mode: "monitor"` when observing a proposed charge without authorizing it. Monitoring uses the same trial allowance and gives no authorizing token. All five categories share 25 lifetime rules-only checks with no automatic overage charges. For final payment gating, the [checkout guard guide](https://github.com/provecart/provecart/blob/main/docs/protocol-compatibility.md) shows how to validate a current signed verdict and bind it to the host's actual transaction. The extra configuration is optional and the synthetic cart example above remains unchanged.
+
 ## Try one real transaction only if it is already authorized
 
 For a developer whose Hermes agent already prepares a real shopping cart, booking or reservation:
