@@ -1,0 +1,184 @@
+{
+  "title": "ProveCart checker evaluation",
+  "date": "2026-12-22",
+  "scope": "Synthetic developer-operated evaluation; independently model-authored stress scenarios; no payment or customer data.",
+  "stress_matrix": {
+    "combinations": 16384,
+    "distinct_inputs": 16128,
+    "expected_authorized": 50,
+    "correct_authorized": 50,
+    "unsafe_approvals": 0,
+    "false_holds": 0,
+    "engine_errors": 0,
+    "review_block_label_differences": 416,
+    "unsupported_schema_refusals": 5280,
+    "cases_per_model": {
+      "Alexa for Shopping": 4096,
+      "Claude": 4096,
+      "Gemini": 4096,
+      "Grok": 4096
+    },
+    "note": "Binary permit/hold comparisons; generated from four scenario families. Unsupported inputs were refused; some REVIEW/BLOCK distinctions differed. No claim that all merchant data or possible conditions can be verified."
+  },
+  "regression": {
+    "suites_passed": 87,
+    "suites_run": 87,
+    "optional_test_lines_skipped": 6,
+    "isolated_http_checks_passed": 148,
+    "isolated_http_checks_run": 148,
+    "focused_retest_suites_passed": 7,
+    "offline_interoperability_checks_passed": 8
+  },
+  "public_client": {
+    "checks_passed": 10,
+    "checks_run": 10,
+    "results": [
+      {
+        "category": "cart",
+        "expected_permit": true,
+        "verdict": "MATCH",
+        "permit": true,
+        "passed": true
+      },
+      {
+        "category": "cart",
+        "expected_permit": false,
+        "verdict": "REVIEW",
+        "permit": false,
+        "passed": true
+      },
+      {
+        "category": "booking",
+        "expected_permit": true,
+        "verdict": "MATCH",
+        "permit": true,
+        "passed": true
+      },
+      {
+        "category": "booking",
+        "expected_permit": false,
+        "verdict": "BLOCK",
+        "permit": false,
+        "passed": true
+      },
+      {
+        "category": "reservation",
+        "expected_permit": true,
+        "verdict": "MATCH",
+        "permit": true,
+        "passed": true
+      },
+      {
+        "category": "reservation",
+        "expected_permit": false,
+        "verdict": "BLOCK",
+        "permit": false,
+        "passed": true
+      },
+      {
+        "category": "digital_service",
+        "expected_permit": true,
+        "verdict": "MATCH",
+        "permit": true,
+        "passed": true
+      },
+      {
+        "category": "digital_service",
+        "expected_permit": false,
+        "verdict": "BLOCK",
+        "permit": false,
+        "passed": true
+      },
+      {
+        "category": "invoice",
+        "expected_permit": true,
+        "verdict": "MATCH",
+        "permit": true,
+        "passed": true
+      },
+      {
+        "category": "invoice",
+        "expected_permit": false,
+        "verdict": "BLOCK",
+        "permit": false,
+        "passed": true
+      }
+    ],
+    "method": "Fresh trial account against an isolated local instance of the deployed release, with signed verdict validation on every check."
+  },
+  "performance": {
+    "environment": "Single local loopback HTTP server on development Mac; synthetic carts; no paid AI, external payment calls or production load.",
+    "results": [
+      {
+        "concurrency": 4,
+        "requests": 1024,
+        "seconds": 5.23,
+        "requests_per_second": 195.81,
+        "validates_matching_verdicts": true,
+        "gate_calls": 512,
+        "http_calls_per_second": 293.72,
+        "p50_ms": 14.49,
+        "p95_ms": 34.49,
+        "p99_ms": 65.07,
+        "verification_p95_ms": 24.71,
+        "wrong": 0,
+        "decisions": {
+          "MATCH->MATCH": 512,
+          "REVIEW->REVIEW": 256,
+          "BLOCK->BLOCK": 256
+        }
+      },
+      {
+        "concurrency": 16,
+        "requests": 1024,
+        "seconds": 6.034,
+        "requests_per_second": 169.72,
+        "validates_matching_verdicts": true,
+        "gate_calls": 512,
+        "http_calls_per_second": 254.58,
+        "p50_ms": 53.69,
+        "p95_ms": 157.17,
+        "p99_ms": 304.7,
+        "verification_p95_ms": 85.47,
+        "wrong": 0,
+        "decisions": {
+          "MATCH->MATCH": 512,
+          "REVIEW->REVIEW": 256,
+          "BLOCK->BLOCK": 256
+        }
+      },
+      {
+        "concurrency": 32,
+        "requests": 1024,
+        "seconds": 6.215,
+        "requests_per_second": 164.76,
+        "validates_matching_verdicts": true,
+        "gate_calls": 512,
+        "http_calls_per_second": 247.14,
+        "p50_ms": 97.05,
+        "p95_ms": 479.32,
+        "p99_ms": 687.52,
+        "verification_p95_ms": 123.59,
+        "wrong": 0,
+        "decisions": {
+          "MATCH->MATCH": 512,
+          "REVIEW->REVIEW": 256,
+          "BLOCK->BLOCK": 256
+        }
+      }
+    ],
+    "note": "Verification workflows per second includes separate signed verdict validation for MATCH cases. These figures do not represent Fly.io production capacity or competitor performance."
+  },
+  "limitations": [
+    "No claimed third-party real transaction or independently measured production performance.",
+    "Merchant evidence quality and the host payment enforcement remain integration responsibilities.",
+    "No certification or payment-network endorsement is implied."
+  ],
+  "links": {
+    "public_openapi": "https://api.provecart.com/openapi.json",
+    "onboarding": "https://api.provecart.com/agents/onboard",
+    "agent_card": "https://api.provecart.com/.well-known/agent-card.json",
+    "purchase_safety": "https://provecart.com/purchase-safety",
+    "mcp": "https://api.provecart.com/mcp/server-card"
+  }
+}
