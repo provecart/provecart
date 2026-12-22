@@ -1,0 +1,32 @@
+{
+  "name": "ProveCart rate limits and quotas",
+  "type": "RateLimits",
+  "url": "https://raw.githubusercontent.com/provecart/provecart/main/docs/rate-limits.md",
+  "source_date": "2026-12-22",
+  "data": [
+    {
+      "name": "Authenticated trial and builder keys",
+      "type": "Account",
+      "limit": 60,
+      "metric": "request",
+      "timeframe": "minute",
+      "description": "Published current rate per key; operational limits can change. HTTP 429 with Retry-After when present."
+    },
+    {
+      "name": "Trial lifetime verification allowance",
+      "type": "Account",
+      "limit": 25,
+      "metric": "verification",
+      "timeframe": "lifetime",
+      "description": "Shared across verification and monitoring; no automated overage. Check actual remaining allowance with authenticated GET /builders/usage."
+    },
+    {
+      "name": "Approved early pilot lifetime allowance",
+      "type": "Account",
+      "limit": 100,
+      "metric": "verification",
+      "timeframe": "lifetime",
+      "description": "Approval required, total includes previous use, no automated overage."
+    }
+  ]
+}
