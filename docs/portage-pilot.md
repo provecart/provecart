@@ -21,12 +21,12 @@ from portage_precheck import build_subject
 # state: native ConfidenceState; raw: fresh native UCP checkout
 # buyer_mandate_id: buyer-authorized, independently created mandate
 # attempt_id: stable identifier for this unchanged logical attempt
-# approved_and_complete: true only after native approval and evidence checks
+# native_approved and complete_one_time_direct_sale: independently established host flags
 transport = api_transport(os.environ["PROVECART_API_KEY"])
 subject = build_subject(
     state, raw, buyer_mandate_id,
-    native_approved=approved_and_complete,
-    complete_one_time_direct_sale=approved_and_complete,
+    native_approved=native_approved,
+    complete_one_time_direct_sale=complete_one_time_direct_sale,
 )
 observed = check("cart", subject, transport, attempt_id, mode="monitor")
 # This returns observations; never use a monitoring response as payment permission.
