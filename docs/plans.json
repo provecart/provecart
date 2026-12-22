@@ -1,0 +1,79 @@
+{
+  "name": "ProveCart verification access and pricing",
+  "description": "First-party published access options, verified December 22, 2026; x402 catalog remains authoritative at the instant of an authorized paid request.",
+  "url": "https://provecart.com/pricing.md",
+  "sources": [
+    "https://provecart.com/pricing.md",
+    "https://api.provecart.com/agents/onboard",
+    "https://api.provecart.com/x402/catalog"
+  ],
+  "plans": [
+    {
+      "name": "Free rules-only trial",
+      "type": "freemium",
+      "description": "25 total lifetime checks; no card or automatic charges.",
+      "price": 0,
+      "currency": "USD",
+      "limits": [
+        {
+          "name": "Rules-only verification",
+          "limit": 25,
+          "metric": "verification",
+          "timeframe": "lifetime"
+        }
+      ],
+      "url": "https://api.provecart.com/agents/onboard"
+    },
+    {
+      "name": "Approved early pilot",
+      "type": "freemium",
+      "description": "100 total lifetime rules-only checks on the existing key, after approval; prior usage counts.",
+      "price": 0,
+      "currency": "USD",
+      "limits": [
+        {
+          "name": "Rules-only verification",
+          "limit": 100,
+          "metric": "verification",
+          "timeframe": "lifetime"
+        }
+      ],
+      "url": "https://provecart.com/#contact"
+    },
+    {
+      "name": "x402 pay per verification",
+      "type": "paid",
+      "description": "Explicit USDC payment only after authorization; no automatic conversion or recurring charge.",
+      "url": "https://api.provecart.com/x402/catalog",
+      "pricing": [
+        {
+          "name": "Shopping cart verification",
+          "path": "/x402/verify",
+          "price": 0.05,
+          "currency": "USDC",
+          "metric": "verification"
+        },
+        {
+          "name": "Booking verification",
+          "path": "/x402/verify-booking",
+          "price": 0.1,
+          "currency": "USDC",
+          "metric": "verification"
+        },
+        {
+          "name": "Reservation verification",
+          "path": "/x402/verify-reservation",
+          "price": 0.25,
+          "currency": "USDC",
+          "metric": "verification"
+        }
+      ]
+    },
+    {
+      "name": "Negotiated integrator and enterprise",
+      "type": "enterprise",
+      "description": "Commercial terms and access agreed directly with ProveCart; no public fixed subscription or guaranteed SLA.",
+      "url": "https://provecart.com/#contact"
+    }
+  ]
+}
