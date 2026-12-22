@@ -32,6 +32,8 @@ This deterministic offline utility requires Python 3.10+ and no network or keys.
 
 Practice examples at https://provecart.com/practice-set.json are also free, with no real transaction. The local utility has no telemetry, and is not the hosted verifier.
 
+For independent evaluation of the hosted verifier, inspect the [synthetic test report and reproducible public API client](https://github.com/provecart/provecart/tree/main/docs/verification-evaluation). The report distinguishes local measurements, generated cases and unsupported inputs. Running the live ten-case client requires an existing authorized key and consumes the account's available checks. No purchase is required.
+
 ## 2. Live independent verification (free trial or integrator key)
 
 Connect to the remote MCP server `https://api.provecart.com/mcp`; inspect the published schema at https://api.provecart.com/openapi.json. Call:
