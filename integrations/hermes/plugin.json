@@ -1,6 +1,6 @@
 {
   "name": "provecart",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check AI agent-proposed shopping carts, bookings and reservations against buyer authorization before payment.",
   "author": {
     "name": "ProveCart",
@@ -20,7 +20,7 @@
           "type": "secret",
           "env": "PROVECART_API_KEY",
           "label": "ProveCart API key",
-          "description": "Optional free trial or integrator API key. Obtain one with explicit approval using the public onboarding guide."
+          "description": "Set your own existing trial or integrator key privately. Visit https://provecart.com/builders to obtain a key yourself. Never paste it into chat."
         }
       }
     }

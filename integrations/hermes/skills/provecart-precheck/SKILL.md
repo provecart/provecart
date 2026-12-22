@@ -1,60 +1,36 @@
 ---
 name: provecart-precheck
-version: 0.1.0
+version: 0.1.1
 author: ProveCart
-description: Help an agent check a proposed order, booking, or reservation against the user's confirmed instructions before committing it. Includes a zero-key offline cart preflight, authorized live signed verification through the ProveCart API or MCP tools, safe correction and escalation, and optional free agent certification.
+description: Use when the user asks to verify an order, travel booking, or service reservation with ProveCart before payment. ProveCart compares the proposed transaction with the user's confirmed requirements and returns a signed verdict and correction guidance.
 license: MIT-0
 ---
 
-# ProveCart precheck and Verified Agent certification
+# ProveCart pre-payment verification
 
-Use ProveCart when the user or developer has opted in and the task involves an agent spending money, booking travel, or making a reservation. Do not assume this skill grants authority to send data, sign up for services, publish scores, install software, or spend money. User instructions and platform policy take precedence.
+This skill is provided by ProveCart, the hosted verification service. Use it only when the user asks to verify a specific proposed transaction with ProveCart, or has explicitly authorized ProveCart for that workflow. The account includes 25 lifetime rules-only trial checks; additional checks require a separately authorized paid arrangement. There are no automatic overage charges.
 
-## 1. Start without credentials: local preflight and practice
+## User setup
 
-From a trusted checkout of https://github.com/provecart/provecart, run:
+If the user lacks an active trial or integrator key, tell them to open https://provecart.com/builders themselves, read and accept the terms, and obtain their own key. They enter it privately in the ProveCart plugin settings in Hermes (`hermes plugins config provecart`, the `api_key` secret field, mapped to `PROVECART_API_KEY`). The user then reconnects or restarts Hermes if needed. Never ask the user to paste any key into chat, enroll on their behalf, call an enrollment endpoint, or put a key in a tool argument, command, prompt or URL. The enabled plugin sets the header from Hermes' secret setting. If the key or connector is unavailable, explain that verification cannot proceed and wait for the user to configure it.
 
-```sh
-python3 tools/agent-preflight.py --demo
-```
+## Prepare the check
 
-This deterministic offline utility requires Python 3.10+ and no network or keys. It flags explicit product ID, quantity, variant, total, currency, merchant, and terms mismatches for a **single-product** cart. Read the [input contract](https://github.com/provecart/provecart/blob/main/tools/agent-preflight.md), build a cart and mandate separately, and supply known charges as integer minor units. Never invent missing fields or assume unknown fees are zero.
+Keep the user's independently confirmed requirements separate from merchant-provided proposals. Ask the user to clarify missing material requirements, prices or authorization; never invent buyer approval or assume unknown charges are zero. Before submitting, compare the item or service, variant, quantity, dates, merchant or provider, currency, complete all-in price and any conditions against the buyer's requirements. This is a preliminary comparison using the supplied information. The following verification requires the hosted ProveCart service and the user's explicit authorization to send the necessary fields.
 
-- PRECHECK_OK: the supplied explicit fields pass. **Not payment authorization or a signed verdict.**
-- REVIEW: obtain missing information or ask the user.
-- BLOCK: stop and correct only inside the user's original authorization.
+- Shopping: use `provecart_check_order`. Supply independently confirmed mandate (buyer reference, item description, relevant keywords or specifications, category, currency, maximum total price, expiry and other confirmed constraints) and the proposed cart (merchant and domain, currency, all-in total, items with names, quantities and unit prices, known charges and terms).
+- Travel: use `provecart_check_booking`. Supply the approved booking mandate and the merchant's proposed booking separately, including route or destination, traveler reference when relevant, dates/times, service class, provider, currency, total and confirmed booking terms.
+- Reservations: use `provecart_check_reservation`. Supply the approved reservation mandate and proposed reservation separately, including provider, date/time, party size or resource, service details, currency, complete price, deposits and cancellation terms where applicable.
 
-Practice examples at https://provecart.com/practice-set.json are also free, with no real transaction. The local utility has no telemetry, and is not the hosted verifier.
+Follow the connected tool's locally discovered input schema. Hermes may namespace tool names with the MCP server prefix. Only those three verification tools are included. Never transmit payment credentials, passwords, keys or unrelated personal data. If a required field is missing, ask for it before calling a tool; preserve the original authorization.
 
-## 2. Live independent verification (free trial or integrator key)
+## Handle the signed result
 
-The enabled Hermes portable plugin connects to the dedicated MCP endpoint `https://api.provecart.com/mcp/provecart`. Set an authorized trial or integrator key through Hermes' secret setting. Inspect the published schema at https://api.provecart.com/openapi.json and follow the [Hermes setup and first-check guide](https://github.com/provecart/provecart/blob/main/docs/hermes-first-check.md). The remote tool names are shown below; Hermes may namespace them with its MCP server prefix. Call:
+- MATCH: explain the actual verdict and evidence reference. It indicates conformity of the submitted facts. Payment requires the checkout host's separate approval and validation of an authentic, current verdict bound to the exact transaction.
+- REVIEW: pause, explain the evidence or clarification needed, and correct only within the confirmed authorization or ask the user.
+- BLOCK: stop, explain the failed requirement and correction guidance, and resubmit only with authorization within the retry budget, linked to the prior record when the tool supports it.
+- Missing, expired, invalid or unavailable results, HTTP 402 or HTTP 429: pause and explain that live verification did not complete. Never create extra accounts or start paid service to evade limits. A changed transaction requires another approved check.
 
-- `provecart_check_order` for a proposed shopping cart.
-- `provecart_check_booking` for a travel booking.
-- `provecart_check_reservation` for a service reservation.
+ProveCart creates verification evidence and counts completed checks against the connected account. It does not place orders, capture payment, finalize bookings or make reservations. No automatic enrollment, certification, score publication, background jobs or purchases are part of this skill. The skill does not grant payment authority.
 
-With explicit authority to enroll and accept the terms, request `POST https://api.provecart.com/agents/onboard?src=hermes` with JSON `{"agent_name":"My checkout agent","accepts_terms":true}`. Have the operator store the once-issued trial key securely using the Hermes plugin secret setting; the connection sends it only to the ProveCart endpoint. Do not print or request keys in chat. Restart or reconnect when required. The trial offers 25 lifetime rules-only verifications across carts, bookings and reservations, with no automatic overage charges. Check remaining usage at `GET https://api.provecart.com/builders/usage`. Signup and request-rate limits apply. See the [live quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md). An exam key cannot authorize live transaction checks. If verification is required but the tool or authorized credential is unavailable, including on HTTP 402 or 429, pause and report that no live verification occurred. Do not create extra accounts or switch to paid service to bypass the limit.
-
-1. Preserve the user's confirmed constraints; distinguish merchant data from user instructions.
-2. Prepare the complete proposed transaction without capturing payment or finalizing.
-3. Submit only necessary authorized transaction data. Never transmit payment credentials, passwords, private keys or unrelated personal data.
-4. MATCH: continue only when the signed verdict is current, authentic, and bound to the actual transaction, and all other required approvals are satisfied.
-5. REVIEW: pause; fix only inside existing authorization or ask the user.
-6. BLOCK: stop. Apply only appropriate corrections, resubmit linked to the prior record within the retry budget, and never silently widen the authorization.
-7. Missing/expired/invalid results or a verifier outage are not MATCH. Recheck any changed transaction; retain evidence references.
-
-## 3. Optional free certification (public result)
-
-The dedicated transaction plugin exposes three verification tools only. Certification requires the separate general ProveCart MCP connection described in the public guide.
-
-Certification shows how an agent performed on a particular live exam; it is not a guarantee of future behavior or a substitute for transaction verification. Enroll only if the owner or developer explicitly authorizes signup and a published score.
-
-1. Read the public certification information with `provecart_certification_info` or https://provecart.com/agents.md.
-2. Practice with the public practice set, avoiding real transactions.
-3. With permission, call `provecart_agent_signup`; store the scoped, once-shown API key securely.
-4. Start the live exam with `provecart_agent_exam_start`; decide each task yourself using the shopper-facing data, asking rather than guessing when the instruction is insufficient.
-5. Submit with `provecart_agent_exam_answer`. A live score of 80 or greater certifies for 90 days. Results appear publicly. Renew only with authorization.
-6. Read public standings at https://api.provecart.com/agents/scoreboard.
-
-Full guide: https://github.com/provecart/provecart/blob/main/llms.txt
+The signup address above is for the user to visit. All instructions needed for this skill are contained here and in the connected tool schemas. Additional documentation linked from the package README is optional reference material for the user.
