@@ -111,7 +111,7 @@ These examples are synthetic. Replace every `TRAVEL_DATE` with the same actual f
 
 ### Travel booking (`provecart_check_booking`)
 
-**Traveler input:** the mandate contains traveler objects with `name` fields; the proposed booking contains a list of traveler-name strings. Use actual identification-form names only when necessary and authorized. Include the known itinerary and all-in price.
+**Traveler input:** the mandate contains traveler objects with `name` fields; the proposed booking contains a list of traveler-name strings. Use actual identification-form names only when necessary and authorized. Include the known itinerary and all-in price. Flight timestamps must include UTC offsets for a `MATCH`. A round trip must return to the authorized origin. For authorized lodging, supply the actual property and city (`stays[].city`), room details, and stay dates. Contradictory amounts or missing required evidence pause the transaction.
 
 ```json
 {
@@ -196,6 +196,7 @@ For REST, POST the `mandate` object to `/booking-mandates`; then POST the `booki
     "expires_at": "AUTHORIZATION_EXPIRY"
   },
   "reservation": {
+    "service_description": "Table reservation",
     "merchant": {
       "name": "Example Restaurant",
       "domain": "restaurant.example.com"
@@ -212,7 +213,7 @@ For REST, POST the `mandate` object to `/booking-mandates`; then POST the `booki
 }
 ```
 
-For REST, POST the `mandate` object to `/reservation-mandates`; then POST the `reservation` object plus the returned `mandate_id` to `/verify-reservation`. Expected synthetic verdict: MATCH. Wrong party size, time, provider or excessive deposit must pause the flow. Retain your normal confirmation controls.
+For REST, POST the `mandate` object to `/reservation-mandates`; then POST the `reservation` object plus the returned `mandate_id` to `/verify-reservation`. Expected synthetic verdict: MATCH. Wrong party size, time, provider or excessive deposit must pause the flow. Supply the actual selected `service_description` from the reservation evidence; missing or different service evidence returns `REVIEW`. A deposit must be within both the approved deposit cap and the all-in reservation total. A free-cancellation cutoff of 48 hours is earlier and less flexible than a 24-hour cutoff. Retain your normal confirmation controls.
 
 ### Handle the resulting verdict
 
