@@ -1,0 +1,125 @@
+{
+  "specificationVersion": "0.19",
+  "name": "ProveCart",
+  "description": "Independent pre-payment verification for agent-proposed purchases, bookings, reservations, digital services and invoices. Signed MATCH, REVIEW or BLOCK verdicts and machine-readable correction guidance. Includes a public offline precheck and optional owner-authorized live verification.",
+  "image": "https://provecart.com/provecart-logo.png",
+  "humanURL": "https://provecart.com",
+  "baseURL": "https://api.provecart.com",
+  "created": "2026-12-22",
+  "modified": "2026-12-22",
+  "url": "https://raw.githubusercontent.com/provecart/provecart/main/apis.json",
+  "tags": [
+    "Artificial Intelligence",
+    "Agentic Commerce",
+    "Transaction Verification",
+    "Purchase Safety",
+    "MCP"
+  ],
+  "maintainers": [
+    {
+      "FN": "ProveCart",
+      "email": "hello@provecart.com"
+    }
+  ],
+  "apis": [
+    {
+      "name": "ProveCart Verification API",
+      "description": "Verify the final proposed transaction against independently approved buyer instructions before payment.",
+      "humanURL": "https://provecart.com/developers",
+      "baseURL": "https://api.provecart.com",
+      "tags": [
+        "Verification",
+        "Agentic Commerce"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://api.provecart.com/openapi.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://provecart.com/developers"
+        }
+      ]
+    }
+  ],
+  "common": [
+    {
+      "type": "MCPServer",
+      "url": "https://api.provecart.com/mcp"
+    },
+    {
+      "type": "MCPServerCard",
+      "url": "https://api.provecart.com/.well-known/mcp/server-card.json"
+    },
+    {
+      "type": "AgentSkills",
+      "url": "https://provecart.com/.well-known/agent-skills/index.json"
+    },
+    {
+      "type": "AgentSkill",
+      "url": "https://provecart.com/.well-known/agent-skills/provecart-precheck/SKILL.md"
+    },
+    {
+      "type": "AgentCard",
+      "url": "https://provecart.com/.well-known/agent-card.json"
+    },
+    {
+      "type": "LLMsTxt",
+      "url": "https://provecart.com/llms.txt"
+    },
+    {
+      "type": "DeveloperPortal",
+      "url": "https://provecart.com/developers"
+    },
+    {
+      "type": "GettingStarted",
+      "url": "https://github.com/provecart/provecart/blob/main/docs/live-verification.md"
+    },
+    {
+      "type": "Authentication",
+      "url": "https://provecart.com/auth.md"
+    },
+    {
+      "type": "SignUp",
+      "url": "https://api.provecart.com/agents/onboard"
+    },
+    {
+      "type": "Plans",
+      "url": "https://api.provecart.com/agents/onboard"
+    },
+    {
+      "type": "Pricing",
+      "url": "https://provecart.com/pricing.md"
+    },
+    {
+      "type": "RateLimits",
+      "url": "https://raw.githubusercontent.com/provecart/provecart/main/docs/rate-limits.md"
+    },
+    {
+      "type": "PrivacyPolicy",
+      "url": "https://provecart.com/privacy"
+    },
+    {
+      "type": "SecurityTxt",
+      "url": "https://provecart.com/.well-known/security.txt"
+    },
+    {
+      "type": "Examples",
+      "url": "https://provecart.com/standards/fixtures/README.md"
+    },
+    {
+      "type": "X402",
+      "url": "https://api.provecart.com/.well-known/x402"
+    },
+    {
+      "type": "GitHub",
+      "url": "https://github.com/provecart/provecart",
+      "name": "Public documentation and client examples"
+    },
+    {
+      "type": "APICatalog",
+      "url": "https://provecart.com/.well-known/api-catalog"
+    }
+  ]
+}
