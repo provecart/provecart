@@ -1,0 +1,359 @@
+{
+  "method": "first-party",
+  "source": "https://api.provecart.com/openapi.json",
+  "description": "First-party execution contract for the customer-facing transaction subset. Operations not listed are outside this contract; agents should consult the documented scope and obtain appropriate authorization. API keys are scoped bearer credentials, not cryptographically bound OAuth tokens. The verifier does not move merchant funds.",
+  "summary": {
+    "operations": 23,
+    "by_action_class": {
+      "connected": 4,
+      "acting": 19
+    }
+  },
+  "operations": [
+    {
+      "path": "/health",
+      "method": "get",
+      "x-agentic-access": {
+        "action-class": "connected",
+        "consequence": "read",
+        "subject": "optional",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "none"
+        },
+        "audit": "none",
+        "notes": "Public availability response."
+      }
+    },
+    {
+      "path": "/agents/onboard",
+      "method": "get",
+      "x-agentic-access": {
+        "action-class": "connected",
+        "consequence": "read",
+        "subject": "optional",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "none"
+        },
+        "audit": "none",
+        "notes": "Read current enrollment terms and quotas. Does not issue a key."
+      }
+    },
+    {
+      "path": "/agents/onboard",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Create a scoped free trial key only after owner or developer authorization. Reuse the existing key."
+      }
+    },
+    {
+      "path": "/builders/usage",
+      "method": "get",
+      "x-agentic-access": {
+        "action-class": "connected",
+        "consequence": "read",
+        "subject": "optional",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "none",
+        "notes": "Requires the caller's authorized key; returns its own usage."
+      }
+    },
+    {
+      "path": "/mandates",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Create a durable mandate from the buyer's independently authorized instruction; no payment."
+      }
+    },
+    {
+      "path": "/booking-mandates",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Create a durable mandate from the buyer's independently authorized instruction; no payment."
+      }
+    },
+    {
+      "path": "/reservation-mandates",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Create a durable mandate from the buyer's independently authorized instruction; no payment."
+      }
+    },
+    {
+      "path": "/digital-service-mandates",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Create a durable mandate from the buyer's independently authorized instruction; no payment."
+      }
+    },
+    {
+      "path": "/invoice-mandates",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Create a durable mandate from the buyer's independently authorized instruction; no payment."
+      }
+    },
+    {
+      "path": "/verify",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Consumes an authorized check and creates sealed evidence. Buyer-approved instruction required. REVIEW/BLOCK or invalid proof must pause the native checkout; verification never completes a purchase."
+      }
+    },
+    {
+      "path": "/verify-booking",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Consumes an authorized check and creates sealed evidence. Buyer-approved instruction required. REVIEW/BLOCK or invalid proof must pause the native checkout; verification never completes a purchase."
+      }
+    },
+    {
+      "path": "/verify-reservation",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Consumes an authorized check and creates sealed evidence. Buyer-approved instruction required. REVIEW/BLOCK or invalid proof must pause the native checkout; verification never completes a purchase."
+      }
+    },
+    {
+      "path": "/verify-digital-service",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Consumes an authorized check and creates sealed evidence. Buyer-approved instruction required. REVIEW/BLOCK or invalid proof must pause the native checkout; verification never completes a purchase."
+      }
+    },
+    {
+      "path": "/verify-invoice",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Consumes an authorized check and creates sealed evidence. Buyer-approved instruction required. REVIEW/BLOCK or invalid proof must pause the native checkout; verification never completes a purchase."
+      }
+    },
+    {
+      "path": "/monitor/cart",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Opt-in monitoring consumes an authorized check; it cannot authorize payment."
+      }
+    },
+    {
+      "path": "/monitor/booking",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Opt-in monitoring consumes an authorized check; it cannot authorize payment."
+      }
+    },
+    {
+      "path": "/monitor/reservation",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Opt-in monitoring consumes an authorized check; it cannot authorize payment."
+      }
+    },
+    {
+      "path": "/monitor/digital-service",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Opt-in monitoring consumes an authorized check; it cannot authorize payment."
+      }
+    },
+    {
+      "path": "/monitor/invoice",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "write",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "required",
+        "notes": "Opt-in monitoring consumes an authorized check; it cannot authorize payment."
+      }
+    },
+    {
+      "path": "/verdicts/validate",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "connected",
+        "consequence": "read",
+        "subject": "optional",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "conditional"
+        },
+        "audit": "none",
+        "notes": "Validate only the exact proposed subject, with an authorized credential. No consumption or native payment."
+      }
+    },
+    {
+      "path": "/x402/verify",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "financial",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Paid verification requires separate explicit payment approval for this exact request; the merchant purchase is still independent."
+      }
+    },
+    {
+      "path": "/x402/verify-booking",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "financial",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Paid verification requires separate explicit payment approval for this exact request; the merchant purchase is still independent."
+      }
+    },
+    {
+      "path": "/x402/verify-reservation",
+      "method": "post",
+      "x-agentic-access": {
+        "action-class": "acting",
+        "consequence": "financial",
+        "subject": "required",
+        "audience": "https://api.provecart.com",
+        "escalation": {
+          "human-in-the-loop": "required"
+        },
+        "audit": "required",
+        "notes": "Paid verification requires separate explicit payment approval for this exact request; the merchant purchase is still independent."
+      }
+    }
+  ]
+}
