@@ -19,6 +19,8 @@ ChatGPT Custom Instructions, an OpenClaw operator's standing instructions, and a
 
 ## Test the payment gate without a real purchase
 
+For a quick evaluation of the verifier itself, use the [ten-case synthetic public API client](verification-evaluation/README.md) and inspect the [machine-readable evaluation results](verification-evaluation/evidence.json). The client covers all five transaction categories with valid and deliberately changed proposals, plus exact signed verdict validation. The reported performance is measured locally, and the stress cases are synthetic developer-operated tests.
+
 Use the [local checkout mutation proof](../tools/checkout-mutation-proof/README.md) and [offline preflight](../tools/agent-preflight.md) with synthetic inputs. In the mutation proof, a wrong item, changed amount or currency, or stale verification must never reach the simulated payment callback. This tests the developer's integration behavior. Further live tests require operator approval, an authorized transaction, and the actual connected host.
 
 ## Connect from an Agent2Agent (A2A) discovery result
