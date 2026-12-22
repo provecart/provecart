@@ -1,0 +1,143 @@
+{
+  "aod": "0.1",
+  "provider": {
+    "name": "ProveCart",
+    "url": "https://provecart.com",
+    "portalUrl": "https://provecart.com/developers",
+    "apisJsonUrl": "https://raw.githubusercontent.com/provecart/provecart/main/apis.json"
+  },
+  "maturity": "self-serve",
+  "account": {
+    "required": false,
+    "signupUrl": "https://api.provecart.com/agents/onboard",
+    "agentPolicy": "allowed-with-attestation",
+    "prerequisites": [
+      "Public discovery requires no key. Live trial enrollment requires explicit owner or developer authorization to accept the terms. A real verification also requires the buyer's independently confirmed instructions.",
+      "Reuse an existing key. Enrollment and authenticated request limits apply."
+    ],
+    "plans": [
+      {
+        "name": "Free rules-only trial",
+        "requiredFor": "25 lifetime verification checks; no automatic overage charges",
+        "url": "https://api.provecart.com/agents/onboard"
+      },
+      {
+        "name": "Approved early pilot",
+        "requiredFor": "100 total lifetime checks on the existing key after approval",
+        "url": "https://provecart.com/#contact"
+      },
+      {
+        "name": "Explicit pay-per-check or negotiated integration",
+        "requiredFor": "Separately authorized paid verification",
+        "url": "https://api.provecart.com/x402/catalog"
+      }
+    ],
+    "termsOfService": {
+      "url": "https://api.provecart.com/agents/onboard",
+      "acceptance": "explicit-field"
+    }
+  },
+  "registration": {
+    "applicationNoun": "Scoped ProveCart API key",
+    "owner": "developer",
+    "mechanisms": [
+      {
+        "type": "open",
+        "description": "Public discovery, documentation, offline practice and MCP tool discovery are keyless; live checks need an authorized trial key or an explicitly paid request.",
+        "baseUrl": "https://api.provecart.com",
+        "docsUrls": [
+          "https://api.provecart.com/agents/onboard",
+          "https://github.com/provecart/provecart/blob/main/docs/live-verification.md"
+        ]
+      },
+      {
+        "type": "pay-per-call",
+        "description": "Paid x402 verification on the three current catalog routes. Prior explicit payment authorization is required. Inspect current requirements; an unpaid discovery request does not authorize payment.",
+        "baseUrl": "https://api.provecart.com",
+        "payment": {
+          "protocols": [
+            "x402"
+          ],
+          "discoveryUrl": "https://api.provecart.com/x402/catalog",
+          "network": "base",
+          "asset": "USDC",
+          "preview": {
+            "available": true,
+            "how": "Read GET /x402/catalog and the unpaid 402 challenge to see prices; neither executes a paid check."
+          },
+          "spendControls": "Use only an independently authorized payment credential and the price approved for the exact request. Free enrollment does not auto-convert to paid."
+        }
+      }
+    ]
+  },
+  "authentication": {
+    "methods": [
+      {
+        "id": "public-discovery",
+        "type": "none",
+        "notes": "Read enrollment terms before any authorized POST."
+      },
+      {
+        "id": "trial-key",
+        "type": "header-env",
+        "env": [
+          "PROVECART_API_KEY"
+        ],
+        "header": "X-API-Key",
+        "notes": "Existing issued trial key, stored privately. Do not include in customer records."
+      }
+    ]
+  },
+  "credentials": [
+    {
+      "type": "api-key",
+      "fields": {
+        "api_key": "api_key"
+      },
+      "oneTimeDisplay": true,
+      "rotation": "Contact ProveCart for a compromised credential or replacement; never reenroll to evade limits."
+    },
+    {
+      "type": "payment"
+    }
+  ],
+  "scopes": {
+    "model": "product-tiers",
+    "vocabularyUrl": "https://provecart.com/auth.md",
+    "notes": "Issued key scope trial, builder, agent or integrator. Exam-only credentials cannot authorize commerce verification."
+  },
+  "economics": {
+    "pricingUrl": "https://provecart.com/pricing.md",
+    "freeTier": "25 lifetime rules-only checks on the trial key; approved partners may receive 100 total. No payment method or automatic charges.",
+    "rateLimitsUrl": "https://raw.githubusercontent.com/provecart/provecart/main/docs/rate-limits.md"
+  },
+  "gaps": [
+    "The descriptor's mechanism vocabulary has no distinct unauthenticated API-key enrollment class: ProveCart's public enrollment endpoint is declared below as a first-party extension. It is not OAuth dynamic client registration.",
+    "Owner or developer consent is required before enrollment. Approval is required for the 100-check pilot and paid integrator key.",
+    "Public discovery is keyless; authenticated transaction verification is scoped. Host-native payment approval remains independent."
+  ],
+  "x-provecart-trial-enrollment": {
+    "discover": {
+      "method": "GET",
+      "url": "https://api.provecart.com/agents/onboard"
+    },
+    "enroll": {
+      "method": "POST",
+      "url": "https://api.provecart.com/agents/onboard",
+      "contentType": "application/json",
+      "requiresOwnerAuthorization": true,
+      "requiredBodyFields": {
+        "agent_name": "Operator-provided agent name",
+        "accepts_terms": "Boolean true only after explicit owner/developer consent"
+      },
+      "responseKey": "api_key",
+      "reuseExistingKey": true
+    },
+    "usage": {
+      "method": "GET",
+      "url": "https://api.provecart.com/builders/usage",
+      "authenticationHeader": "X-API-Key",
+      "remainingField": "free_tier.remaining"
+    }
+  }
+}
