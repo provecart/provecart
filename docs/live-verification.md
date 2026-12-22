@@ -2,11 +2,15 @@
 
 ProveCart offers 25 free lifetime live transaction checks per self-service account. Agents can check proposed carts, travel bookings, reservations, digital-service charges and approved business invoices against the customer's confirmed instructions via REST or remote MCP. The trial uses the rules engine and excludes paid AI intake; no automatic overage charges or payment method are required. Usage is shared across all five verification types and monitoring. Signup and request-rate limits apply. After the allowance is exhausted the verification API returns HTTP 402 with paid options.
 
+### Approved early pilot partners
+
+If your project has an existing, operator-authorized transaction workflow and needs a longer integration trial, ProveCart can approve a **100-check total lifetime allowance** on your existing trial or builder key. The allowance includes previous checks, uses rules-only verification, and has no payment method or automatic charges. Request approval through [ProveCart contact](https://provecart.com/#contact) with your project and the API key ID shown in authenticated `GET /builders/usage`. Share the identifier privately and never send the raw API key. Approval is required; ordinary self-service enrollment retains 25 checks. Reuse your existing key, and check the updated allowance in `GET /builders/usage` after approval.
+
 ## Try one real, already-authorized transaction
 
 If you already have an AI agent preparing a shopping cart, booking or reservation, start with the synthetic example below, then check one real proposal before it is committed. Keep your buyer's original instructions separate from the merchant's proposed details. No additional purchase is required for the pilot. Read the [one-cart challenge](one-cart-challenge.md) or request free help mapping your agent's fields in [pilot support](https://github.com/provecart/provecart/issues/1). Share only your project and integration question publicly, without customer data or credentials.
 
-If you discovered ProveCart through a marketplace, you can optionally use its non-personal source label on your authorized enrollment request: `src=clawhub`, `src=modelscope`, `src=lobehub`, `src=huggingface`, `src=corpusiq`, or `src=hermes`. This helps us measure integration channels in aggregate. Leave the label out if you prefer, and reuse an existing trial key instead of enrolling again.
+If you discovered ProveCart through a marketplace, you can optionally use its non-personal source label on your authorized enrollment request: `src=clawhub`, `src=modelscope`, `src=lobehub`, `src=huggingface`, `src=corpusiq`, `src=hermes`, `src=spree`, or `src=agent402`. This helps us measure integration channels in aggregate. Leave the label out if you prefer, and reuse an existing trial key instead of enrolling again.
 
 For digital services, subscriptions and approved invoices, see [spending verification](spending-verification.md). Its two additional MCP tools are available at `https://api.provecart.com/mcp/spending`. The [checkout guard and protocol compatibility guide](protocol-compatibility.md) provides a client for monitoring and verifying the signed verdict at the final payment gate.
 
