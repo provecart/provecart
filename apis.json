@@ -86,7 +86,7 @@
     },
     {
       "type": "Plans",
-      "url": "https://api.provecart.com/agents/onboard"
+      "url": "https://raw.githubusercontent.com/provecart/provecart/main/docs/plans.json"
     },
     {
       "type": "Pricing",
@@ -94,7 +94,7 @@
     },
     {
       "type": "RateLimits",
-      "url": "https://raw.githubusercontent.com/provecart/provecart/main/docs/rate-limits.md"
+      "url": "https://raw.githubusercontent.com/provecart/provecart/main/docs/rate-limits.json"
     },
     {
       "type": "PrivacyPolicy",
@@ -120,6 +120,32 @@
     {
       "type": "APICatalog",
       "url": "https://provecart.com/.well-known/api-catalog"
+    },
+    {
+      "type": "APIOnboarding",
+      "url": "https://raw.githubusercontent.com/provecart/provecart/main/docs/api-onboarding.json"
+    },
+    {
+      "type": "AgenticAccess",
+      "url": "https://raw.githubusercontent.com/provecart/provecart/main/docs/agentic-access.json"
+    },
+    {
+      "type": "Usage",
+      "url": "https://api.provecart.com/builders/usage",
+      "name": "Authenticated own-account usage"
+    },
+    {
+      "type": "Support",
+      "url": "https://provecart.com/#contact"
+    },
+    {
+      "type": "IssueTracker",
+      "url": "https://github.com/provecart/provecart/issues"
+    },
+    {
+      "type": "Documentation",
+      "url": "https://raw.githubusercontent.com/provecart/provecart/main/docs/rate-limits.md",
+      "name": "Rate limit and quota policy"
     }
   ]
 }
