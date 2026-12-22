@@ -6,6 +6,7 @@ checkout, payment credentials and buyer contact details inside Portage.
 """
 from copy import deepcopy
 from decimal import Decimal
+import json
 
 from checkout_guard import check
 from preflight import build_checkout_subject, check_expiry, domain, minor, require
@@ -172,7 +173,12 @@ def precheck(read_checkout, approved_and_complete, mandate_id, transport, attemp
         decision = check('cart', subject, transport, attempt_id)
         if not decision['permit']:
             return decision
-        if read_checkout() != snapshot or approved_and_complete(snapshot) is not True:
+        current = read_checkout()
+        # Use a type-sensitive JSON comparison: Python equality treats
+        # True, 1 and 1.0 as equal, despite different native checkout meanings.
+        if (json.dumps(current, sort_keys=True, allow_nan=False)
+                != json.dumps(snapshot, sort_keys=True, allow_nan=False)
+                or approved_and_complete(current) is not True):
             return {'permit': False, 'verdict': 'REVIEW', 'reason': 'checkout or approval changed'}
         # A slow verification can consume the remaining lifetime without
         # changing a single field in the checkout snapshot.
