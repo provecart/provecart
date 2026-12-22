@@ -1,6 +1,6 @@
 # Portage: optional ProveCart one-cart pilot
 
-This is a client-side reference for one direct-merchant, one-product, one-time Portage purchase in USD or EUR using native UCP 2026-08-25. Enable it only for an explicitly opted-in operator. Other checkout shapes need review. Existing Portage approval, spend policy, freshness, native authorization, payment credentials and settlement idempotency remain under Portage's control.
+This is a client-side reference for one direct-merchant, one-product, one-time Portage purchase in USD or EUR using native UCP 2026-08-25. Enable it only for an explicitly opted-in operator. Nonzero discounts, split checkouts and other unsupported checkout shapes need review. Existing Portage approval, spend policy, freshness, native authorization, payment credentials and settlement idempotency remain under Portage's control.
 
 ## Setup
 
@@ -50,8 +50,8 @@ if not decision["permit"]:
 # own transaction lock and its native approval and settlement guards also pass.
 ```
 
-Use separate attempt IDs for monitoring and enforcement (each is a distinct logical verification). For an unchanged exact retry, reuse the same idempotency key; changed proposals require a new attempt and renewed authorization when needed. Unknown or unsupported evidence, a changed quote, an unavailable service, or any verdict that cannot be validated closes the enforcement gate. The example does not complete any purchase. 
+Use separate attempt IDs for monitoring and enforcement (each is a distinct logical verification). For an unchanged exact retry, reuse the same idempotency key. Bind each logical attempt to the host's checkout identity and buyer-approval generation, using a new attempt after re-approval or a changed proposal. The host must reject already-completed checkouts and reused approval generations, reconcile uncertain payment outcomes, and keep its native quote clock accurate. The verifier authenticates conformity of the supplied subject; the host establishes native quote freshness and single settlement. Unknown or unsupported evidence, a changed quote, an unavailable service, or any verdict that cannot be validated closes the enforcement gate. The example does not complete any purchase. 
 
-The reference has been tested locally using Portage's public native Ruby summary components and synthetic UCP checkout fixtures, including negative and concurrent retry cases. Portage itself has yet to run this integration. The public contract is available at [REST quickstart](live-verification.md) and [OpenAPI](https://api.provecart.com/openapi.json).
+The reference has been tested locally using Portage's public native Ruby summary components and synthetic UCP checkout fixtures, including negative and concurrent retry cases, strict expiry boundaries, malformed responses and type-sensitive detection of checkout edits during verification. Portage itself has yet to run this integration. The public contract is available at [REST quickstart](live-verification.md) and [OpenAPI](https://api.provecart.com/openapi.json).
 
 For the initial real-cart evaluation, an optional report containing only the project name, scenario type, resulting verdict and whether the host proceeded is enough. Please keep buyer identity, payment details, keys and transaction identifiers private.
