@@ -5,6 +5,7 @@ ProveCart's production REST API is at https://api.provecart.com. Use an authoriz
 | Limit | Current policy |
 | --- | --- |
 | Lifetime trial allowance | 25 completed rules-only verification checks per trial or builder key. No automatic overage charges. |
+| Approved partner pilot allowance | 100 total lifetime rules-only checks on an existing approved key, including prior usage. Request approval privately through [ProveCart contact](https://provecart.com/#contact). No automatic charges. |
 | Authenticated trial/builder requests | 60 requests per 60-second window per key on API-key-protected transaction access routes. |
 | Enrollment | Public onboarding and signup endpoints enforce separate abuse limits. |
 | Paid integrations | Limits and terms depend on the authorized integration. For per-check payment requirements, consult the current x402 catalog. |
