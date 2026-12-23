@@ -1,6 +1,6 @@
 # Portage: optional ProveCart monitoring pilot
 
-Monitor client 1.1.0.
+Monitor client 1.2.0.
 
 The initial pilot observes an explicitly opted-in operator's native UCP
 checkout. It covers one direct merchant, one product, a one-time purchase,
@@ -10,12 +10,14 @@ transaction-conformity observations using the public ProveCart API.
 
 ## 1. Register once
 
-Copy the [checkout-guard client directory](../tools/checkout-guard/) into
-your trusted host. The monitoring client uses Ruby and Python standard
-libraries. Create a private state directory and use an existing ProveCart
-key or register with the setup helper.
+On a trusted macOS or Linux host, use Ruby 3.2 or later (Portage's
+requirement), Python 3.9 or later, and local Unix sockets. The client uses
+standard libraries. Download the [checkout-guard client directory](../tools/checkout-guard/)
+or use Git to obtain it, then create a private state directory.
 
 ```sh
+git clone --depth 1 https://github.com/provecart/provecart.git
+cd provecart/tools/checkout-guard
 install -d -m 700 "$HOME/.local/state/provecart-portage"
 python3 portage_pilot_setup.py --agent-name "Portage" \
   --key-file "$HOME/.local/state/provecart-portage/key" --accept-terms
@@ -30,7 +32,10 @@ invitation private. There are no automatic charges. Check remaining allowance
 with authenticated `GET /builders/usage`.
 
 If a claim response is lost, rerun setup with the same key and invitation
-files. It reuses the saved account. If enrollment itself fails before a key
+files. It reuses the saved account and the same invitation claim; rerunning
+setup without an invitation reads the existing account's remaining allowance.
+Invitation permissions and format are checked before registration. If
+enrollment itself fails before a key
 can be saved, check whether the account was created before retrying.
 
 ## 2. Start the observation worker
@@ -50,22 +55,30 @@ Portage, so processes running as that user must be trusted.
 
 ## 3. Add the opt-in Ruby observation
 
-At the trusted native checkout hook after approval and quote reconciliation,
-submit the host's immutable checkout snapshot and existing independently
-created buyer mandate. The following call uses host-supplied variables and
-requires the maintainer to connect them to Portage's native checkout flow.
+For Portage's saved-quote workflow, use the optional
+[`portage_quote_observer.rb`](../tools/checkout-guard/portage_quote_observer.rb)
+helper. Portage's
+[native quote lookup and approval](https://github.com/tomtom87/Portage/blob/ad213f7acbdda0719c9940651b69083b6cd77aed/portage-cli/lib/portage/cli.rb#L466)
+and
+[native completion hook](https://github.com/tomtom87/Portage/blob/ad213f7acbdda0719c9940651b69083b6cd77aed/portage-cli/lib/portage/cli/buy.rb#L1180)
+provide a narrow integration point. Call from a trusted host after
+`held_report` has returned nil, before its native completion. Restrict this
+initial pilot to directly human-approved, unused native UCP quotes. Pass
+the quote record that the native host approved and the allowlisted
+`confidence_state(checkout, warnings)` summary.
 
 ```ruby
-require_relative "portage_monitor"
+require_relative "portage_quote_observer"
 
-observation_status = ProveCartPortageMonitor.submit(
+observation_status = ProveCartPortageQuoteObserver.submit(
   socket_path: File.join(Dir.home, ".local/state/provecart-portage/observer.sock"),
+  quote: native_approved_quote_record,
+  mandate_binding: trusted_mandate_binding,
   state: native_confidence_state,
   checkout: native_ucp_checkout,
-  mandate_id: buyer_authorized_mandate_id,
-  attempt_id: opaque_approval_and_proposal_id,
+  source: "native_ucp",
   owner_enabled: owner_has_opted_in,
-  native_approved: native_buyer_approval_is_current,
+  native_checkout_approved: native_buyer_approval_is_current,
   complete_one_time_direct_sale: native_evidence_is_complete
 )
 # Continue using Portage's existing checkout and buyer-approval logic.
@@ -73,10 +86,18 @@ observation_status = ProveCartPortageMonitor.submit(
 ```
 
 Create the mandate from the buyer's original confirmed requirements before
-evaluating the merchant cart. Use an opaque attempt ID unique to the exact
-approved proposal and approval generation. Reuse it for retries of that
-same observation. Generate a fresh ID for a corrected cart or renewed
-approval. Preserve separate native settlement identifiers.
+creating the merchant quote. In an owner-controlled local record, bind
+the returned mandate ID and creation time to the native quote ID and approval
+time. The binding has string keys `mandate_id`, `mandate_created_at`,
+`quote_id` and `approved_at`; times use integer Unix seconds. The host
+must verify the buyer's original authorization and save this association,
+which must never be accepted from a merchant checkout or untrusted agent
+argument. The helper checks the actual quote record and its approval,
+cross-checks the summary and derives a stable opaque attempt ID. A
+different proposal needs a fresh quote and approval. Preserve separate
+native settlement identifiers. The lower-level Ruby monitor remains
+available for a host that maintains equivalent authorization and attempt
+binding independently.
 
 The helper performs a nonblocking local handoff. It never waits for the
 remote verification result or supplies payment permission. A bounded

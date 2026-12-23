@@ -8,6 +8,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import re
 import stat
 from urllib.request import Request, build_opener
 
@@ -16,11 +17,15 @@ from portage_monitor_sidecar import private_directory, read_key
 
 
 def request(path, body, key=None):
+    if path not in ("/agents/onboard?src=portage", "/agents/pilot/claim", "/builders/usage"):
+        raise ValueError("unsupported setup endpoint")
     headers = {"Content-Type": "application/json"}
     if key:
         headers["X-API-Key"] = key
     opener = build_opener(_NoRedirect())
-    with opener.open(Request(API + path, data=json.dumps(body).encode(), headers=headers, method="POST"),
+    method = "GET" if path == "/builders/usage" else "POST"
+    data = None if method == "GET" else json.dumps(body).encode()
+    with opener.open(Request(API + path, data=data, headers=headers, method=method),
                      timeout=10) as response:
         return json.load(response)
 
@@ -28,8 +33,14 @@ def request(path, body, key=None):
 def setup(key_path, agent_name, accepts_terms, invite_path=None, transport=request):
     key_path = Path(key_path).absolute()
     private_directory(key_path)
-    if not accepts_terms:
+    if accepts_terms is not True:
         raise ValueError("owner must authorize enrollment and accept the terms")
+    if not isinstance(agent_name, str) or not 2 <= len(agent_name.strip()) <= 120:
+        raise ValueError("provide an agent name between 2 and 120 characters")
+    # Check invitation format and permissions before even requesting a key.
+    code = read_key(Path(invite_path).absolute()) if invite_path else None
+    if code is not None and not re.fullmatch(r"[0-9a-f]{64}", code):
+        raise ValueError("invalid pilot invitation")
     lock_path = key_path.with_name(key_path.name + ".setup-lock")
     # The OS releases this lock even if a setup process terminates.
     with os.fdopen(os.open(lock_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600), "r+") as lock:
@@ -51,12 +62,18 @@ def setup(key_path, agent_name, accepts_terms, invite_path=None, transport=reque
                 handle.flush()
                 os.fsync(handle.fileno())
             plan = enrollment.get("plan")
-        if invite_path:
-            code = read_key(Path(invite_path).absolute())
+        if code:
             claimed = transport("/agents/pilot/claim", {"invite_code": code}, key)
             if claimed.get("pilot_partner") is not True or claimed.get("automatic_charges") is not False:
                 raise ValueError("unexpected pilot response")
             return claimed["free_tier"]
+        if plan is None:
+            usage = transport("/builders/usage", None, key)
+            if usage.get("scope") not in ("trial", "builder"):
+                raise ValueError("a trial or builder key is required")
+            return usage["free_tier"]
+        if plan.get("automatic_charges") is not False:
+            raise ValueError("unexpected enrollment plan")
         return plan
 
 

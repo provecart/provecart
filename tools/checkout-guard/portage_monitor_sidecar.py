@@ -15,7 +15,7 @@ from checkout_guard import api_transport
 from portage_monitor import PortageMonitor
 
 MAX_PACKET = 32768
-MONITOR_VERSION = "1.1.0"
+MONITOR_VERSION = "1.2.0"
 PACKET_FIELDS = {"version", "state", "checkout", "mandate_id", "attempt_id",
                  "native_approved", "complete_one_time_direct_sale"}
 
