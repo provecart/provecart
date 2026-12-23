@@ -1,0 +1,15 @@
+{
+  "name": "provecart-precheck",
+  "displayName": "ProveCart Precheck",
+  "version": "1.0.0",
+  "description": "Verify proposed purchases, travel bookings, reservations, digital-service charges, and invoices against confirmed requirements before payment.",
+  "author": {
+    "name": "ProveCart",
+    "url": "https://provecart.com"
+  },
+  "homepage": "https://provecart.com/claude-first-check",
+  "license": "MIT-0",
+  "privacyPolicyUrl": "https://api.provecart.com/claude/privacy",
+  "supportUrl": "https://provecart.com/#contact",
+  "icon": ".claude-plugin/icon.png"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "provecart": {
+      "type": "http",
+      "url": "https://api.provecart.com/mcp/claude"
+    }
+  }
+}
