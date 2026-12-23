@@ -62,12 +62,15 @@ class PortageMonitor:
                 return self._paused
             existing = self._seen.get(attempt_id)
             if existing:
-                return "duplicate" if existing[0] == digest else "conflicting_attempt"
+                if existing[0] != digest:
+                    return "conflicting_attempt"
+                if existing[1] != "retry":
+                    return "duplicate"
             try:
                 self._queue.put_nowait((attempt_id, subject, raw_checkout.get("expires_at")))
             except Full:
                 return "queue_full"
-            self._seen[attempt_id] = (digest, False)
+            self._seen[attempt_id] = (digest, "pending")
         return "queued"
 
     def close(self):
@@ -113,20 +116,20 @@ class PortageMonitor:
                     self._paused = "rate_limited"
                     self._paused_until = time.monotonic() + max(1, result.get("retry_after") or 60)
                 digest, _ = self._seen[attempt_id]
-                if observed:
-                    self._seen[attempt_id] = (digest, True)
-                    self._seen.move_to_end(attempt_id)
-                    completed = [key for key, entry in self._seen.items() if entry[1]]
-                    for old in completed[:-self._recent_limit]:
-                        del self._seen[old]
-                else:
-                    # Allow an explicit retry with the same server idempotency
-                    # key if the response failed or was malformed.
-                    del self._seen[attempt_id]
+                # Preserve the digest after failures. Only an unchanged
+                # attempt can retry within the bounded local history; the
+                # API also rejects reuse with a different request body.
+                self._seen[attempt_id] = (digest, "observed" if observed else "retry")
+                self._seen.move_to_end(attempt_id)
+                completed = [key for key, entry in self._seen.items() if entry[1] != "pending"]
+                for old in completed[:-self._recent_limit]:
+                    del self._seen[old]
             telemetry = {"status": "observed" if observed else result.get("failure", "unavailable")}
             if observed:
                 telemetry.update(verdict=result["verdict"], record_id=result["record_id"],
                                  would_allow=result["would_allow"])
+            elif telemetry["status"] == "payment_required":
+                telemetry["action"] = "restart_after_authorized_allowance_change"
             try:
                 self._on_result(attempt_id, telemetry)
             except Exception:

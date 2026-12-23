@@ -17,23 +17,33 @@ module ProveCartPortageMonitor
     description instruments handlers handler_id display applied
   ].freeze
 
-  def self.redact(value)
+  def self.redact(value, budget = [1024], depth = 0)
+    budget[0] -= 1
+    raise RangeError, "monitor evidence exceeds local bounds" if budget[0].negative? || depth > 16
     case value
     when Hash
       value.each_with_object({}) do |(key, child), projection|
+        budget[0] -= 1
+        raise RangeError, "monitor evidence exceeds local bounds" if budget[0].negative?
         name = key.to_s
         if PRIVATE_FIELDS.include?(name)
           projection[name] = nil
+        elsif %w[services capabilities payment_handlers].include?(name) && child.is_a?(Hash)
+          # Only the registry's object shape is used by this pilot.
+          projection[name] = {}
         elsif EVIDENCE_FIELDS.include?(name)
-          projection[name] = redact(child)
+          projection[name] = redact(child, budget, depth + 1)
         else
           # Preserve an indication of unsupported structure, never its
           # potentially private field name or value.
-          projection["__unsupported_field__"] = true
+          projection["__unsupported_field__"] = projection.fetch("__unsupported_field__", 0) + 1
         end
       end
     when Array
-      value.map { |child| redact(child) }
+      value.map { |child| redact(child, budget, depth + 1) }
+    when String
+      raise RangeError, "monitor evidence exceeds local bounds" if value.bytesize > 8192
+      value
     else
       value
     end
@@ -52,8 +62,13 @@ module ProveCartPortageMonitor
     target = File.lstat(socket_path)
     return :unavailable unless directory.directory? && directory.uid == Process.uid && (directory.mode & 0o077).zero?
     return :unavailable unless target.socket? && target.uid == Process.uid && (target.mode & 0o077).zero?
+    projected_checkout = redact(checkout)
+    if projected_checkout.is_a?(Hash) && projected_checkout["id"].is_a?(String) &&
+       !projected_checkout["id"].strip.empty?
+      projected_checkout["id"] = "local-checkout"
+    end
     packet = JSON.generate({
-      version: 1, state: redact(state), checkout: redact(checkout),
+      version: 1, state: redact(state), checkout: projected_checkout,
       mandate_id: mandate_id, attempt_id: attempt_id,
       native_approved: true, complete_one_time_direct_sale: true
     }) + "\n"

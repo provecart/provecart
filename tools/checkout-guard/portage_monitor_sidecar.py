@@ -1,5 +1,6 @@
 """Local, observation-only Ruby/Python IPC. Start outside the checkout path."""
 import argparse
+from collections import Counter
 import errno
 import fcntl
 import json
@@ -8,11 +9,13 @@ from pathlib import Path
 import socket
 import stat
 import time
+from threading import Lock
 
 from checkout_guard import api_transport
 from portage_monitor import PortageMonitor
 
 MAX_PACKET = 32768
+MONITOR_VERSION = "1.1.0"
 PACKET_FIELDS = {"version", "state", "checkout", "mandate_id", "attempt_id",
                  "native_approved", "complete_one_time_direct_sale"}
 
@@ -68,13 +71,23 @@ def handle(connection, observer):
         packet = receive(connection)
         if not isinstance(packet, dict) or set(packet) != PACKET_FIELDS or type(packet["version"]) is not int or packet["version"] != 1:
             return "unsupported"
+        if has_unsupported_fields(packet["state"]) or has_unsupported_fields(packet["checkout"]):
+            return "unsupported_fields"
         return observer.submit(
             packet["state"], packet["checkout"], packet["mandate_id"], packet["attempt_id"],
             native_approved=packet["native_approved"],
             complete_one_time_direct_sale=packet["complete_one_time_direct_sale"],
         )
-    except (OSError, ValueError, TypeError):
+    except (OSError, ValueError, TypeError, RecursionError):
         return "unsupported"
+
+
+def has_unsupported_fields(value):
+    if isinstance(value, dict):
+        return "__unsupported_field__" in value or any(map(has_unsupported_fields, value.values()))
+    if isinstance(value, list):
+        return any(map(has_unsupported_fields, value))
+    return False
 
 
 def serve(path, observer, stop, ready=None, on_status=None):
@@ -118,7 +131,7 @@ def serve(path, observer, stop, ready=None, on_status=None):
                         continue
                     with connection:
                         status = handle(connection, observer)
-                    if on_status and status != "queued":
+                    if on_status:
                         on_status(status)
             finally:
                 # Only remove the socket we created, even if the path changed.
@@ -132,18 +145,53 @@ def main():
     parser.add_argument("--socket", required=True, type=Path)
     parser.add_argument("--key-file", required=True, type=Path)
     args = parser.parse_args()
-    key = read_key(args.key_file.absolute())
-    # Report only sanitized observation status; do not print checkout data,
-    # local attempt identifiers, API keys, or the provider's raw response.
-    def report(_, result):
-        print(json.dumps(result, sort_keys=True), flush=True)
-    observer = PortageMonitor(api_transport(key), report)
+    telemetry = ObservationTelemetry()
+    observer = None
     try:
-        serve(args.socket, observer, Event(), on_status=lambda status: report(None, {"status": status}))
+        key = read_key(args.key_file.absolute())
+        observer = PortageMonitor(api_transport(key), telemetry.result)
+        serve(args.socket, observer, Event(), on_status=telemetry.admission)
     except KeyboardInterrupt:
         pass
+    except BlockingIOError:
+        parser.exit(3, "An observation worker is already running.\n")
+    except (OSError, ValueError):
+        parser.exit(2, "Observation worker could not start; check private paths and permissions.\n")
     finally:
-        observer.close()
+        if observer:
+            observer.close()
+        telemetry.summary()
+
+
+class ObservationTelemetry:
+    """Process-lifetime aggregate counts and sanitized per-result records."""
+    def __init__(self, emit=None):
+        self._emit = emit or (lambda record: print(json.dumps(record, sort_keys=True), flush=True))
+        self._lock = Lock()
+        self._admissions = Counter()
+        self._results = Counter()
+        self._verdicts = Counter()
+
+    def admission(self, status):
+        with self._lock:
+            self._admissions[status] += 1
+            self._summary()
+
+    def result(self, _, result):
+        with self._lock:
+            self._results[result["status"]] += 1
+            if result["status"] == "observed":
+                self._verdicts[result["verdict"]] += 1
+            self._emit(dict(result, event="observation"))
+            self._summary()
+
+    def _summary(self):
+        self._emit({"event": "summary", "version": MONITOR_VERSION, "admissions": dict(self._admissions),
+                    "results": dict(self._results), "verdicts": dict(self._verdicts)})
+
+    def summary(self):
+        with self._lock:
+            self._summary()
 
 
 if __name__ == "__main__":

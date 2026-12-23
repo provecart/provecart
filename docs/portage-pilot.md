@@ -1,5 +1,7 @@
 # Portage: optional ProveCart monitoring pilot
 
+Monitor client 1.1.0.
+
 The initial pilot observes an explicitly opted-in operator's native UCP
 checkout. It covers one direct merchant, one product, a one-time purchase,
 USD or EUR and UCP version 2026-08-25. Portage retains all native buyer
@@ -56,7 +58,7 @@ requires the maintainer to connect them to Portage's native checkout flow.
 ```ruby
 require_relative "portage_monitor"
 
-ProveCartPortageMonitor.submit(
+observation_status = ProveCartPortageMonitor.submit(
   socket_path: File.join(Dir.home, ".local/state/provecart-portage/observer.sock"),
   state: native_confidence_state,
   checkout: native_ucp_checkout,
@@ -67,6 +69,7 @@ ProveCartPortageMonitor.submit(
   complete_one_time_direct_sale: native_evidence_is_complete
 )
 # Continue using Portage's existing checkout and buyer-approval logic.
+# Record observation_status with existing native telemetry outside checkout.
 ```
 
 Create the mandate from the buyer's original confirmed requirements before
@@ -79,7 +82,19 @@ The helper performs a nonblocking local handoff. It never waits for the
 remote verification result or supplies payment permission. A bounded
 background queue can drop observations during overload, disconnection,
 unsupported checkout shapes or worker termination. The worker prints
-observation results or failure states without raw cart data or credentials.
+observation results and cumulative counts of admissions, drops, failures and
+verdicts without raw cart data or credentials. Preserve the worker's summary
+logs between restarts. Record the Ruby return status in existing native
+telemetry to count submissions when the worker is absent, and compare those
+submitted counts with the worker's counts. A submitted socket packet is
+not proof that an observation completed.
+
+This worker is designed for a supervised single-operator pilot (one background
+verification worker, 16 queued observations and a small local connection
+backlog). A second worker using the same socket exits with status 3; configure
+the process supervisor to treat that status as already running.
+The worker reports unsupported evidence fields as a separate admission
+status without recording their names or values.
 
 When the free allowance is exhausted, remote checks pause, and the native
 checkout continues. After an authorized allowance change, restart the
