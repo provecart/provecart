@@ -1,7 +1,7 @@
 {
   "name": "provecart-precheck",
   "displayName": "ProveCart Precheck",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Verify proposed purchases, travel bookings, reservations, digital-service charges, and invoices against confirmed requirements before payment.",
   "author": {
     "name": "ProveCart",
