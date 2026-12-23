@@ -11,5 +11,15 @@
   "license": "MIT-0",
   "privacyPolicyUrl": "https://api.provecart.com/claude/privacy",
   "supportUrl": "https://provecart.com/#contact",
-  "icon": ".claude-plugin/icon.png"
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "purchase verification",
+    "agent payments",
+    "shopping",
+    "travel booking",
+    "invoice verification"
+  ],
+  "repository": "https://github.com/provecart/provecart",
+  "documentationUrl": "https://provecart.com/claude-first-check",
+  "termsOfServiceUrl": "https://provecart.com/terms"
 }
