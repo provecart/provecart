@@ -2,7 +2,7 @@
 
 Already building or operating an agent that shops, books travel, or makes reservations? Try one independent check of a transaction your user is already planning.
 
-ProveCart's self-service trial offers **25 free lifetime live checks** using rules-only verification. No payment method or automatic overage charges are required. The trial covers orders, bookings and reservations. Signup and rate limits apply.
+ProveCart's self-service trial offers **100 free lifetime live checks** using rules-only verification. No payment method or automatic overage charges are required. The trial covers orders, bookings and reservations. Signup and rate limits apply.
 
 ## Free integration help
 

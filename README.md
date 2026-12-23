@@ -26,8 +26,8 @@ sealed, tamper-evident evidence record.
 - **Discover by task:** [ProveCart AI Catalog](https://provecart.com/.well-known/ai-catalog.json), [Agent Skills index](https://provecart.com/.well-known/agent-skills/index.json) and [WellKnown agent discovery listing](https://wellknownhq.com/registry?q=provecart.com) and [verified SarnAI Agent Discovery Board listing](https://board.sarnai.dev/listings/580196d8-2ecb-44e8-a4a6-f0796dbdd36f). These descriptors point to the public skill, remote server and developer testing tools.
 - **Install the opt-in skill:** `npx skills add provecart/provecart --skill provecart-precheck`. OpenClaw users can also install [ProveCart Precheck on ClawHub](https://clawhub.ai/provecart/skills/provecart-precheck) and follow the [OpenClaw first-check guide](docs/openclaw-first-check.md). The skill is also publicly available on [ModelScope](https://modelscope.cn/skills/provecart/provecart-precheck) and [LobeHub](https://lobehub.com/skills/provecart-provecart-provecart-precheck).
 - **Hugging Face:** [ProveCart Precheck Space](https://huggingface.co/spaces/provecart/provecart-precheck) hosts the public agent skill and synthetic practice examples.
-- **Start free:** use the new [zero-key local preflight](tools/agent-preflight.md) to catch explicit single-product cart inconsistencies without a signup or network call. The public practice set, offline starter demos, and the certification exam also have no ProveCart fee. **Live verification is now available with 25 free lifetime checks** per self-service account. [Enroll and try a synthetic check in 60 seconds](docs/live-verification.md). No payment method or automatic overage charges; rate limits apply. Paid integrator and pay-per-check options remain available.
-- **Digital services and invoices:** [spending verification quickstart](docs/spending-verification.md) for API purchases, recurring charges and approved supplier invoices. Connect the two additional tools at `https://api.provecart.com/mcp/spending` with the same key and shared 25-check allowance.
+- **Start free:** use the new [zero-key local preflight](tools/agent-preflight.md) to catch explicit single-product cart inconsistencies without a signup or network call. The public practice set, offline starter demos, and the certification exam also have no ProveCart fee. **Live verification is now available with 100 free lifetime checks** per self-service account. [Enroll and try a synthetic check in 60 seconds](docs/live-verification.md). No payment method or automatic overage charges; rate limits apply. Paid integrator and pay-per-check options remain available.
+- **Digital services and invoices:** [spending verification quickstart](docs/spending-verification.md) for API purchases, recurring charges and approved supplier invoices. Connect the two additional tools at `https://api.provecart.com/mcp/spending` with the same key and shared 100-check allowance.
 - **Checkout guard and monitoring:** [client and protocol adapters](docs/protocol-compatibility.md) for supported AP2, UCP, ACP, Visa and Mastercard Verifiable Intent checkout shapes. Measure discrepancies through monitoring, then validate the signed MATCH at the host's final transaction gate.
 - **Hermes agents:** [first live verification guide](docs/hermes-first-check.md#first-live-check-for-an-existing-hermes-agent), with a copy-ready request for an already-authorized transaction, MCP setup and tested synthetic examples. CorpusIQ independently reviewed and [published the integration example](https://docs.corpusiq.io/examples/hermes-provecart-cart-verification).
 - **OpenBot agents:** [connect ProveCart through custom MCP](docs/openbot-integration.md) and verify the proposed transaction before checkout.
@@ -153,3 +153,9 @@ your birthplace:
   library) and
   [`provecart-exam`](https://pypi.org/project/provecart-exam/)
   (the one-command exam runner above).
+
+## Evaluation and integration trust
+
+- [Reproducible synthetic API evaluation](docs/verification-evaluation/README.md)
+- [Security and reliability](docs/security.md)
+- [Pricing and usage](docs/pricing.md)

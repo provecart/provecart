@@ -11,13 +11,13 @@
     {
       "name": "Free rules-only trial",
       "type": "freemium",
-      "description": "25 total lifetime checks; no card or automatic charges.",
+      "description": "100 total lifetime checks; no card or automatic charges.",
       "price": 0,
       "currency": "USD",
       "limits": [
         {
           "name": "Rules-only verification",
-          "limit": 25,
+          "limit": 100,
           "metric": "verification",
           "timeframe": "lifetime"
         }
@@ -27,7 +27,7 @@
     {
       "name": "Approved early pilot",
       "type": "freemium",
-      "description": "100 total lifetime rules-only checks on the existing key, after approval; prior usage counts.",
+      "description": "Existing approved pilot grants remain supported; the standard allowance is already 100 lifetime checks. Prior usage counts.",
       "price": 0,
       "currency": "USD",
       "limits": [

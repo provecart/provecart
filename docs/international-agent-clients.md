@@ -1,6 +1,6 @@
 # ProveCart for agent builders worldwide
 
-Check an agent's proposed purchase, booking or reservation against the buyer's confirmed instructions before the agent commits. ProveCart offers signed MATCH, REVIEW and BLOCK verdicts through a public REST API and remote MCP service. Its self-service trial includes 25 lifetime rules-only live checks, with no payment method or automatic overage charges. Signup and rate limits apply.
+Check an agent's proposed purchase, booking or reservation against the buyer's confirmed instructions before the agent commits. ProveCart offers signed MATCH, REVIEW and BLOCK verdicts through a public REST API and remote MCP service. Its self-service trial includes 100 lifetime rules-only live checks, with no payment method or automatic overage charges. Signup and rate limits apply.
 
 The following setup recipes use the documented client configuration formats. The configuration examples have been syntax-checked; live integration testing with these specific clients is pending.
 
@@ -71,7 +71,7 @@ See the [Vibe MCP setup guide](https://docs.mistral.ai/vibe/code/cli/mcp-servers
 
 ## Hermes Agent
 
-CorpusIQ independently checked ProveCart’s public onboarding endpoint and MCP tool discovery on December 20, 2026, then published the updated [Hermes connector guide](https://docs.corpusiq.io/hermes/mcp/servers/external/provecart-mcp). Their report describes the 25-check free trial, the three transaction tools and the keyless refusal. It records public endpoint testing; authenticated transaction verification remains a separate step for an authorized operator.
+CorpusIQ independently checked ProveCart’s public onboarding endpoint and MCP tool discovery on December 20, 2026, then published the updated [Hermes connector guide](https://docs.corpusiq.io/hermes/mcp/servers/external/provecart-mcp). Their report describes the 100-check free trial, the three transaction tools and the keyless refusal. It records public endpoint testing; authenticated transaction verification remains a separate step for an authorized operator.
 
 For developers using the Hermes MCP client, obtain your own trial key through the [authorized live onboarding guide](live-verification.md). Store it as `PROVECART_API_KEY` in the active Hermes profile's private environment or secret source (for the default profile, `~/.hermes/.env`). Never paste the credential into an agent prompt or a shared repository.
 

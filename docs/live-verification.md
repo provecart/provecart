@@ -1,10 +1,10 @@
 # Free live verification for AI agents
 
-ProveCart offers 25 free lifetime live transaction checks per self-service account. Agents can check proposed carts, travel bookings, reservations, digital-service charges and approved business invoices against the customer's confirmed instructions via REST or remote MCP. The trial uses the rules engine and excludes paid AI intake; no automatic overage charges or payment method are required. Usage is shared across all five verification types and monitoring. Signup and request-rate limits apply. After the allowance is exhausted the verification API returns HTTP 402 with paid options.
+ProveCart offers 100 free lifetime live transaction checks per self-service account. Agents can check proposed carts, travel bookings, reservations, digital-service charges and approved business invoices against the customer's confirmed instructions via REST or remote MCP. The trial uses the rules engine and excludes paid AI intake; no automatic overage charges or payment method are required. Usage is shared across all five verification types and monitoring. Signup and request-rate limits apply. After the allowance is exhausted the verification API returns HTTP 402 with paid options.
 
-### Approved early pilot partners
+### Standard allowance and existing pilot grants
 
-If your project has an existing, operator-authorized transaction workflow and needs a longer integration trial, ProveCart can approve a **100-check total lifetime allowance** on your existing trial or builder key. The allowance includes previous checks, uses rules-only verification, and has no payment method or automatic charges. Request approval through [ProveCart contact](https://provecart.com/#contact) with your project and the API key ID shown in authenticated `GET /builders/usage`. Share the identifier privately and never send the raw API key. Approval is required; ordinary self-service enrollment retains 25 checks. Reuse your existing key, and check the updated allowance in `GET /builders/usage` after approval.
+All standard trial accounts now have 100 lifetime rules-only checks, including previous usage. No special application or invitation is required. Existing approved pilot grants remain valid. Check remaining allowance using authenticated GET /builders/usage.
 
 ## Try one real, already-authorized transaction
 

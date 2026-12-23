@@ -8,7 +8,7 @@ license: MIT-0
 
 # ProveCart pre-payment verification
 
-This skill is provided by ProveCart, the hosted verification service. Use it only when the user asks to verify a specific proposed transaction with ProveCart, or has explicitly authorized ProveCart for that workflow. The account includes 25 lifetime rules-only trial checks; additional checks require a separately authorized paid arrangement. There are no automatic overage charges.
+This skill is provided by ProveCart, the hosted verification service. Use it only when the user asks to verify a specific proposed transaction with ProveCart, or has explicitly authorized ProveCart for that workflow. The account includes 100 lifetime rules-only trial checks; additional checks require a separately authorized paid arrangement. There are no automatic overage charges.
 
 ## User setup
 

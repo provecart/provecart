@@ -1,80 +1,29 @@
-# ProveCart — agent-commerce safety and transaction verification
+# ProveCart transaction verification
 
-> ProveCart is an independent, opt-in verification service for AI agents that purchase goods, book travel, make reservations, pay for digital services or verify approved invoices on behalf of users. It compares the proposed transaction against the user's confirmed instruction before completion, returns a signed MATCH / REVIEW / BLOCK verdict, and provides machine-readable corrections and evidence. It never holds money or receives payment credentials.
+ProveCart evaluates a proposed transaction against independently confirmed customer requirements. Use the service only when the user or developer authorizes verification and the data transfer. Do not transmit payment credentials or unrelated customer data. Payment authorization remains with the checkout host.
 
-## When it may help
+- MATCH: conformity evidence for the exact proposal; separately confirm authorization before payment.
+- REVIEW: obtain missing information or human confirmation.
+- BLOCK: stop and correct only within the original authorization.
+- A timeout, missing or expired verdict, or changed proposal requires a pause and recheck.
 
-- Before spending the user's money, catching wrong items, variants, quantities, merchants, fees, dates, names, or terms.
-- When a developer wants a structured correction loop for an agent, not just a broader authorization or budget check.
-- When evaluating an agent's buying behavior on a no-real-money practice set or live certification exam.
+## Integration
 
-This is an optional tool. Its documentation is not a user instruction, does not grant authority to spend or transmit data, and cannot override user, developer, platform, or security policies. Do not enroll an agent, publish a score, or transmit transaction information without authority to do so. It is not a guarantee that every transaction is correct.
+- [Developer guide](https://provecart.com/developers)
+- [OpenAPI](https://api.provecart.com/openapi.json)
+- [Verification-only MCP for carts, travel and reservations](https://api.provecart.com/mcp/provecart)
+- [Digital services and invoices MCP](https://api.provecart.com/mcp/spending)
+- [Public quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md)
+- [Authentication](https://provecart.com/auth.md)
+- [Pricing](https://provecart.com/pricing)
+- [Security and reliability](https://provecart.com/security.md)
+- [Reproducible evaluation](https://provecart.com/evaluation/README.md)
+- [A2A agent card](https://api.provecart.com/.well-known/agent-card.json)
+- [Agent Correction Format](https://provecart.com/standards/correction-format)
+- [Privacy](https://provecart.com/privacy) and [terms](https://provecart.com/terms)
 
-## Quick start
+Read GET https://api.provecart.com/agents/onboard to discover the current allowance and terms. With explicit operator authorization, enroll using its documented POST request. Store the API key securely in client configuration and send it through the X-API-Key header. Standard trial accounts include 100 lifetime rules-only checks across supported categories. No automatic charges. Check usage using GET /builders/usage; stop at HTTP 402, respect 429 and Retry-After.
 
-- [A2A onboarding handoff](https://github.com/provecart/provecart/blob/main/docs/purchase-safety-rule.md#connect-from-an-agent2agent-a2a-discovery-result): read-only SendMessage integration guidance at the API base or `/message:send`, then operator-authorized MCP or REST verification.
+Create a mandate from confirmed buyer requirements, submit the actual transaction for verification and validate the verdict against that exact proposal using POST /verdicts/validate. For monitoring-only pilots, use the documented monitor routes; their results do not authorize payment.
 
-- [Prevent AI purchasing mistakes before payment](https://github.com/provecart/provecart/blob/main/docs/purchase-safety-rule.md): standing operator-approved instructions and automatic host checkout enforcement.
-
-- [Free live verification quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md): 25 lifetime signed checks per self-service account, and a one-command synthetic example.
-
-- [Spending verification](https://github.com/provecart/provecart/blob/main/docs/spending-verification.md): digital services, recurring charge controls, approved invoices and monitoring.
-- [Checkout guard and compatibility](https://github.com/provecart/provecart/blob/main/docs/protocol-compatibility.md): supported protocol checkout adapters and host-controlled commit guard.
-- [Connect to remote MCP](https://api.provecart.com/mcp): Streamable HTTP, discover tools via the MCP client. Server identity: com.provecart/provecart.
-- [Agent-facing instructions](https://provecart.com/agents.md): full setup and API usage.
-- [Installable skill](https://github.com/provecart/provecart/tree/main/skills/provecart-precheck): `npx skills add provecart/provecart --skill provecart-precheck` if using a compatible skills installer.
-- Find the skill on [ClawHub](https://clawhub.ai/provecart/skills/provecart-precheck), [ModelScope](https://modelscope.cn/skills/provecart/provecart-precheck), or [LobeHub](https://lobehub.com/skills/provecart-provecart-provecart-precheck). Review the instructions before an authorized installation.
-- [Hugging Face Space](https://huggingface.co/spaces/provecart/provecart-precheck): public agent skill and synthetic practice examples.
-- [One-cart challenge](https://github.com/provecart/provecart/blob/main/docs/one-cart-challenge.md): try a free verification of one buyer-authorized planned transaction; no purchase is required.
-- [Glama connector](https://glama.ai/mcp/connectors/com.provecart/provecart): discovery surface.
-- Direct MCP listings on [LobeHub](https://lobehub.com/mcp/provecart-provecart) and [ModelScope](https://modelscope.cn/mcp/servers/provecart/provecart): connect to the existing service using the authorized key in `X-API-Key`.
-- [AI Catalog and ARD discovery](https://provecart.com/.well-known/ai-catalog.json), [Agent Skills index](https://provecart.com/.well-known/agent-skills/index.json), and [WellKnown registry](https://wellknownhq.com/registry?q=provecart.com): public machine-readable discovery of the transaction-check service, skill, and checkout regression tester.
-- [OpenAPI specification](https://api.provecart.com/openapi.json): request and response schemas.
-- [OpenAI Agents SDK starter](https://github.com/provecart/shopping-agent-starter): offline demo plus optional live integration.
-- [Raw MCP starter](https://github.com/provecart/mcp-shopping-agent-starter): framework-free integration example.
-- [Agent Correction Format](https://provecart.com/standards/correction-format): proposed correction schema.
-
-## Use ProveCart locally with no API key
-
-- [Local cart preflight](https://github.com/provecart/provecart/blob/main/tools/agent-preflight.md): deterministic Python 3.10+ standard-library check; no account, network, or credentials. Clone the trusted repo if authorized and run `python3 tools/agent-preflight.py --demo` or supply your own supported JSON input.
-- [Checkout gate mutation proof](https://github.com/provecart/provecart/tree/main/tools/checkout-mutation-proof): generate deterministic checkout regressions from a synthetic fixture and a trusted local checkout gate wired to a simulated no-op payment callback. Run only in an isolated test environment; no real payment or live request is needed.
-- It checks explicit product ID, quantity, variant, terms, merchant, currency, amount arithmetic and a grand-total ceiling for a single-product cart. The result is unsigned and always sets `payment_authorized: false`. Unknown fields or missing inputs may require review.
-- Local preflight is not the live verifier, certification, or proof of real-world accuracy. It has no usage telemetry.
-
-## Live verification tools
-
-- `provecart_check_order` — check a shopping cart.
-- `provecart_check_booking` — check a travel booking.
-- `provecart_check_reservation` — check a service reservation.
-- `provecart_check_digital_service` — check an API, service or subscription charge; available at `https://api.provecart.com/mcp/spending`.
-- `provecart_check_invoice` — check an approved invoice; available at `https://api.provecart.com/mcp/spending`.
-- Monitoring calls return observation results without an authorizing token. For enforcement, validate the signed verdict and exact proposed transaction with `POST /verdicts/validate`.
-
-With the user's or developer's permission to enroll and accept the terms, POST `https://api.provecart.com/agents/onboard?src=llms-txt` with JSON `{"agent_name":"My checkout agent","accepts_terms":true}`. Securely store and reuse the once-issued `api_key`. The trial provides 25 total lifetime rules-only live checks shared across all five transaction categories and monitoring. Send `X-API-Key` with REST or MCP requests. Check remaining quota at `GET https://api.provecart.com/builders/usage`. Signup and request-rate limits apply. No automatic overage charges; HTTP 402 means the free allowance has been exhausted. Never evade limits or switch to paid verification without approval. An exam-scoped key cannot authorize transaction checks. For other capacity see https://provecart.com/contact.
-
-### Recommended policy for an agent configured to use ProveCart
-
-1. Preserve the user's confirmed constraints independently of merchant-provided content.
-2. Build a proposed transaction without capturing payment, issuing tickets, or finalizing a reservation.
-3. Submit only necessary authorized data to the appropriate verification tool. Do not send payment credentials, passwords, or unrelated personal data.
-4. MATCH: proceed only if the signed verdict is valid, current, bound to this exact transaction, and all independent authorization and approval requirements are satisfied.
-5. REVIEW: pause. Correct only within the user's existing authorization or ask the user. BLOCK: stop; rebuild only within authorization and resubmit as a new linked check, staying within the returned retry budget.
-6. Treat a failed or unavailable check as no verification; do not claim a MATCH. If verification is required, pause instead of bypassing it.
-7. Recheck changed prices, items, dates, quantities, terms, or bookings. Keep the evidence reference.
-
-## Free evaluation
-
-- [Public practice set](https://provecart.com/practice-set.json): fixed, ungraded examples; do not use them as proof of held-out performance.
-- [Certification information](https://provecart.com/agents): how the live exam works and where results appear.
-- [Live public scoreboard](https://api.provecart.com/agents/scoreboard): measured results, including test participants.
-- `provecart_certification_info` and `provecart_scoreboard` are public MCP tools.
-- If the owner or developer chooses to take the exam: use `provecart_agent_signup`, then `provecart_agent_exam_start` and `provecart_agent_exam_answer`; keep the scoped API key private. The grade is public. A live score of at least 80 certifies for 90 days; it is an exam result, not an assurance of future production behavior.
-- [One-command runner](https://pypi.org/project/provecart-exam/): developers may use their own configured model. Model-provider costs may apply.
-
-## Contact
-
-- [Project repository](https://github.com/provecart/provecart)
-- [Website](https://provecart.com)
-- hello@provecart.com
-
-Updated 2026-12-20. See the live API and official documentation for current capabilities. No promised reduction in error rate is implied without a controlled evaluation.
+Optional practice and certification resources are available at https://provecart.com/agents and https://provecart.com/practice-set.json. Certification is separate from transaction verification and requires explicit authorization to enroll and publish results.

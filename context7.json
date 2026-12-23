@@ -1,6 +1,6 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "description": "Pre-payment verification for agent commerce (signed MATCH / REVIEW / BLOCK verdicts and correction payloads), 25 free lifetime live checks via authorized self-service agent onboarding, and a free certification exam with a public scoreboard and signed credentials.",
+  "description": "Pre-payment verification for agent commerce (signed MATCH / REVIEW / BLOCK verdicts and correction payloads), 100 free lifetime live checks via authorized self-service agent onboarding, and a free certification exam with a public scoreboard and signed credentials.",
   "excludeFiles": [],
   "excludeFolders": [],
   "folders": [],

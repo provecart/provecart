@@ -4,7 +4,7 @@ ProveCart's independent pre-payment check can sit beside a host's existing autho
 
 ## Install the public client
 
-Copy `preflight.py` and `checkout_guard.py` from [tools/checkout-guard](../tools/checkout-guard/) into the trusted host project. They use Python's standard library. The hosted backend remains a separate API. Store your trial or integrator key as `PROVECART_API_KEY` in the host's secret storage. The existing free trial includes 25 lifetime checks. No automatic trial overage.
+Copy `preflight.py` and `checkout_guard.py` from [tools/checkout-guard](../tools/checkout-guard/) into the trusted host project. They use Python's standard library. The hosted backend remains a separate API. Store your trial or integrator key as `PROVECART_API_KEY` in the host's secret storage. The existing free trial includes 100 lifetime checks. No automatic trial overage.
 
 ```python
 import os

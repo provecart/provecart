@@ -12,7 +12,7 @@ This example adds a transaction-conformity check to an existing Hermes Agent pro
 
 CorpusIQ independently reviewed and published the working integration example on December 21, 2026. [Read the published CorpusIQ example](https://docs.corpusiq.io/examples/hermes-provecart-cart-verification).
 
-If you already have an authorized Hermes profile with the ProveCart tools connected, you can begin with an existing buyer-approved planned transaction. No new purchase is needed. Use the installation or manual setup below if the connection is missing. With explicit permission to enroll, the same 25 lifetime rules-only checks are available at no charge. Reuse an existing verification key.
+If you already have an authorized Hermes profile with the ProveCart tools connected, you can begin with an existing buyer-approved planned transaction. No new purchase is needed. Use the installation or manual setup below if the connection is missing. With explicit permission to enroll, the same 100 lifetime rules-only checks are available at no charge. Reuse an existing verification key.
 
 Copy the following request into your own Hermes agent when you have a genuine planned transaction that is already authorized for verification:
 
@@ -24,7 +24,7 @@ A successful live check may occur before the buyer decides to pay. For a volunta
 
 - An existing Hermes Agent installation with remote HTTP MCP support.
 - Explicit operator authorization to use ProveCart and, for real transaction verification, the buyer's confirmed instruction and permission to submit the necessary proposal fields.
-- An authorized ProveCart trial or integrator key. A free trial includes 25 lifetime rules-only verification checks. It requires no payment method and has no automatic overage charges. The separate exam credential does not grant verification access.
+- An authorized ProveCart trial or integrator key. A free trial includes 100 lifetime rules-only verification checks. It requires no payment method and has no automatic overage charges. The separate exam credential does not grant verification access.
 
 Read [ProveCart's live verification quickstart](https://github.com/provecart/provecart/blob/main/docs/live-verification.md). CorpusIQ users can also consult the [CorpusIQ connector reference](https://docs.corpusiq.io/hermes/mcp/servers/external/provecart-mcp). Check the current [read-only onboarding terms](https://api.provecart.com/agents/onboard) before enrolling. If the operator has already authorized enrollment and accepted terms, request a trial key according to the quickstart. For optional aggregate referral attribution, use `src=corpusiq` if you discovered ProveCart through CorpusIQ, or `src=hermes` if you discovered it through Hermes directly. Leave the label out if you prefer. Reuse the existing key if one is already present.
 
@@ -167,7 +167,7 @@ mcp_servers:
       prompts: false
 ```
 
-Run `hermes mcp test provecart_spending` for read-only tool discovery. Follow the [spending verification guide](https://github.com/provecart/provecart/blob/main/docs/spending-verification.md) to create an independently approved mandate and verify a proposed digital-service charge, subscription or supplier invoice before payment. Use `mode: "monitor"` when observing a proposed charge without authorizing it. Monitoring uses the same trial allowance and gives no authorizing token. All five categories share 25 lifetime rules-only checks with no automatic overage charges. For final payment gating, the [checkout guard guide](https://github.com/provecart/provecart/blob/main/docs/protocol-compatibility.md) shows how to validate a current signed verdict and bind it to the host's actual transaction. The extra configuration is optional and the synthetic cart example above remains unchanged.
+Run `hermes mcp test provecart_spending` for read-only tool discovery. Follow the [spending verification guide](https://github.com/provecart/provecart/blob/main/docs/spending-verification.md) to create an independently approved mandate and verify a proposed digital-service charge, subscription or supplier invoice before payment. Use `mode: "monitor"` when observing a proposed charge without authorizing it. Monitoring uses the same trial allowance and gives no authorizing token. All five categories share 100 lifetime rules-only checks with no automatic overage charges. For final payment gating, the [checkout guard guide](https://github.com/provecart/provecart/blob/main/docs/protocol-compatibility.md) shows how to validate a current signed verdict and bind it to the host's actual transaction. The extra configuration is optional and the synthetic cart example above remains unchanged.
 
 ## Try one real transaction only if it is already authorized
 

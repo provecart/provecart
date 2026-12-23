@@ -18,12 +18,12 @@
     "plans": [
       {
         "name": "Free rules-only trial",
-        "requiredFor": "25 lifetime verification checks; no automatic overage charges",
+        "requiredFor": "100 lifetime verification checks; no automatic overage charges",
         "url": "https://api.provecart.com/agents/onboard"
       },
       {
         "name": "Approved early pilot",
-        "requiredFor": "100 total lifetime checks on the existing key after approval",
+        "requiredFor": "Existing approved pilot grants remain supported; the standard trial already includes 100 lifetime checks.",
         "url": "https://provecart.com/#contact"
       },
       {
@@ -108,7 +108,7 @@
   },
   "economics": {
     "pricingUrl": "https://provecart.com/pricing.md",
-    "freeTier": "25 lifetime rules-only checks on the trial key; approved partners may receive 100 total. No payment method or automatic charges.",
+    "freeTier": "100 lifetime rules-only checks on the trial key; approved partners may receive 100 total. No payment method or automatic charges.",
     "rateLimitsUrl": "https://raw.githubusercontent.com/provecart/provecart/main/docs/rate-limits.md"
   },
   "gaps": [

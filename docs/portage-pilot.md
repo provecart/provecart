@@ -24,12 +24,7 @@ python3 portage_pilot_setup.py --agent-name "Portage" \
 ```
 
 Run this command only after the owner authorizes enrollment and accepts the
-[service terms](https://provecart.com/terms). The default allowance is 25
-lifetime rules-only checks. Approved pilot partners can supply a private,
-one-time invitation file (mode 0600) with `--invite-file` to activate 100
-total lifetime checks, including checks already used. Keep the key and
-invitation private. There are no automatic charges. Check remaining allowance
-with authenticated `GET /builders/usage`.
+[service terms](https://provecart.com/terms). The standard allowance is 100 lifetime rules-only checks per key, with prior usage counted. No invitation or manual approval by ProveCart is needed for the standard allowance. Existing authorized invitations remain supported. Keep the key private. There are no automatic charges. Check remaining allowance with authenticated GET /builders/usage.
 
 If a claim response is lost, rerun setup with the same key and invitation
 files. It reuses the saved account and the same invitation claim; rerunning

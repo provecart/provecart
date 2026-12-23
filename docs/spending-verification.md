@@ -1,6 +1,6 @@
 # Verify digital-service charges and business invoices
 
-ProveCart compares an independently approved instruction with a proposed charge before the agent commits payment. It returns `MATCH`, `REVIEW` or `BLOCK` with a sealed record. The same existing API key and allowance apply across shopping carts, travel bookings, reservations, digital services and invoices. The free trial has **25 lifetime rules-only checks**, no payment method and no automatic overage. Monitoring checks use that same allowance. See the [live verification quickstart](live-verification.md).
+ProveCart compares an independently approved instruction with a proposed charge before the agent commits payment. It returns `MATCH`, `REVIEW` or `BLOCK` with a sealed record. The same existing API key and allowance apply across shopping carts, travel bookings, reservations, digital services and invoices. The free trial has **100 lifetime rules-only checks**, no payment method and no automatic overage. Monitoring checks use that same allowance. See the [live verification quickstart](live-verification.md).
 
 These additional categories use deterministic rules, exact integer minor-unit arithmetic, and explicit authorization fields. Use independently verified merchant/supplier identities and stable opaque account, invoice and charge references. The operator supplies the correct ISO currency and minor-unit exponent. Send the minimum necessary information. Keep keys, payment credentials, underlying bank information and unrelated personal data out of these payloads.
 
