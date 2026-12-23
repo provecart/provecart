@@ -1,57 +1,112 @@
-# Portage: optional ProveCart one-cart pilot
+# Portage: optional ProveCart monitoring pilot
 
-This is a client-side reference for one direct-merchant, one-product, one-time Portage purchase in USD or EUR using native UCP 2026-08-25. Enable it only for an explicitly opted-in operator. Nonzero discounts, split checkouts and other unsupported checkout shapes need review. Existing Portage approval, spend policy, freshness, native authorization, payment credentials and settlement idempotency remain under Portage's control.
+The initial pilot observes an explicitly opted-in operator's native UCP
+checkout. It covers one direct merchant, one product, a one-time purchase,
+USD or EUR and UCP version 2026-08-25. Portage retains all native buyer
+approvals, spend limits, checkout and settlement controls. The pilot adds
+transaction-conformity observations using the public ProveCart API.
 
-## Setup
+## 1. Register once
 
-Copy [portage_precheck.py](../tools/checkout-guard/portage_precheck.py), [preflight.py](../tools/checkout-guard/preflight.py) and [checkout_guard.py](../tools/checkout-guard/checkout_guard.py) into the trusted host. These standard-library Python files use only the public REST API. Store the key in private secret storage, outside the repository.
+Copy the [checkout-guard client directory](../tools/checkout-guard/) into
+your trusted host. The monitoring client uses Ruby and Python standard
+libraries. Create a private state directory and use an existing ProveCart
+key or register with the setup helper.
 
-A trial key can be obtained through the [authorized enrollment quickstart](live-verification.md). Early pilot partners can receive a total lifetime allocation of 100 rules-only checks. Contact us privately using the account/key ID from authenticated `GET /builders/usage`; never send an API key or customer information.
-
-## First check, without completing an order
-
-Use one synthetic checkout first, then one real cart that its buyer already intends to purchase. Create the mandate from the buyer's original confirmed requirements: product identity (including the exact approved merchant item identifier where available), quantity, merchant, currency, all-in maximum and required specifications. Keep the mandate independent from the proposed merchant checkout.
-
-```python
-import os
-from checkout_guard import api_transport, check
-from portage_precheck import build_subject
-
-# Supplied by the authenticated Portage host:
-# state: native ConfidenceState; raw: fresh native UCP checkout
-# buyer_mandate_id: buyer-authorized, independently created mandate
-# attempt_id: stable identifier for this unchanged logical attempt
-# native_approved and complete_one_time_direct_sale: independently established host flags
-transport = api_transport(os.environ["PROVECART_API_KEY"])
-subject = build_subject(
-    state, raw, buyer_mandate_id,
-    native_approved=native_approved,
-    complete_one_time_direct_sale=complete_one_time_direct_sale,
-)
-observed = check("cart", subject, transport, attempt_id, mode="monitor")
-# This returns observations; never use a monitoring response as payment permission.
+```sh
+install -d -m 700 "$HOME/.local/state/provecart-portage"
+python3 portage_pilot_setup.py --agent-name "Portage" \
+  --key-file "$HOME/.local/state/provecart-portage/key" --accept-terms
 ```
 
-## Opt-in final gate
+Run this command only after the owner authorizes enrollment and accepts the
+[service terms](https://provecart.com/terms). The default allowance is 25
+lifetime rules-only checks. Approved pilot partners can supply a private,
+one-time invitation file (mode 0600) with `--invite-file` to activate 100
+total lifetime checks, including checks already used. Keep the key and
+invitation private. There are no automatic charges. Check remaining allowance
+with authenticated `GET /builders/usage`.
 
-After the observation is satisfactory, use the adapter inside Portage's existing trusted checkout lock immediately before its native completion step. The given callbacks must read the fresh checkout and confirm that the buyer's authorization and complete evidence are still current.
+If a claim response is lost, rerun setup with the same key and invitation
+files. It reuses the saved account. If enrollment itself fails before a key
+can be saved, check whether the account was created before retrying.
 
-```python
-from portage_precheck import precheck
+## 2. Start the observation worker
 
-decision = precheck(
-    read_checkout, approved_and_complete, buyer_mandate_id,
-    transport, attempt_id,
-)
-if not decision["permit"]:
-    # Pause the checkout. Review the finding or obtain renewed buyer approval.
-    pass
-# The host may continue only if the checked quote remains current under its
-# own transaction lock and its native approval and settlement guards also pass.
+Run the worker in a separate terminal or your existing process supervisor.
+
+```sh
+python3 portage_monitor_sidecar.py \
+  --socket "$HOME/.local/state/provecart-portage/observer.sock" \
+  --key-file "$HOME/.local/state/provecart-portage/key"
 ```
 
-Use separate attempt IDs for monitoring and enforcement (each is a distinct logical verification). For an unchanged exact retry, reuse the same idempotency key. Bind each logical attempt to the host's checkout identity and buyer-approval generation, using a new attempt after re-approval or a changed proposal. The host must reject already-completed checkouts and reused approval generations, reconcile uncertain payment outcomes, and keep its native quote clock accurate. The verifier authenticates conformity of the supplied subject; the host establishes native quote freshness and single settlement. Unknown or unsupported evidence, a changed quote, an unavailable service, or any verdict that cannot be validated closes the enforcement gate. The example does not complete any purchase. 
+The socket is private to the operating-system user. The key is read from
+the owner-only file and is never sent in Ruby arguments, packet contents
+or monitor logs. This local worker runs under the same user account as
+Portage, so processes running as that user must be trusted.
 
-The reference has been tested locally using Portage's public native Ruby summary components and synthetic UCP checkout fixtures, including negative and concurrent retry cases, strict expiry boundaries, malformed responses and type-sensitive detection of checkout edits during verification. Portage itself has yet to run this integration. The public contract is available at [REST quickstart](live-verification.md) and [OpenAPI](https://api.provecart.com/openapi.json).
+## 3. Add the opt-in Ruby observation
 
-For the initial real-cart evaluation, an optional report containing only the project name, scenario type, resulting verdict and whether the host proceeded is enough. Please keep buyer identity, payment details, keys and transaction identifiers private.
+At the trusted native checkout hook after approval and quote reconciliation,
+submit the host's immutable checkout snapshot and existing independently
+created buyer mandate. The following call uses host-supplied variables and
+requires the maintainer to connect them to Portage's native checkout flow.
+
+```ruby
+require_relative "portage_monitor"
+
+ProveCartPortageMonitor.submit(
+  socket_path: File.join(Dir.home, ".local/state/provecart-portage/observer.sock"),
+  state: native_confidence_state,
+  checkout: native_ucp_checkout,
+  mandate_id: buyer_authorized_mandate_id,
+  attempt_id: opaque_approval_and_proposal_id,
+  owner_enabled: owner_has_opted_in,
+  native_approved: native_buyer_approval_is_current,
+  complete_one_time_direct_sale: native_evidence_is_complete
+)
+# Continue using Portage's existing checkout and buyer-approval logic.
+```
+
+Create the mandate from the buyer's original confirmed requirements before
+evaluating the merchant cart. Use an opaque attempt ID unique to the exact
+approved proposal and approval generation. Reuse it for retries of that
+same observation. Generate a fresh ID for a corrected cart or renewed
+approval. Preserve separate native settlement identifiers.
+
+The helper performs a nonblocking local handoff. It never waits for the
+remote verification result or supplies payment permission. A bounded
+background queue can drop observations during overload, disconnection,
+unsupported checkout shapes or worker termination. The worker prints
+observation results or failure states without raw cart data or credentials.
+
+When the free allowance is exhausted, remote checks pause, and the native
+checkout continues. After an authorized allowance change, restart the
+worker. The worker respects rate-limit cooldowns and safely retries a short
+temporary service failure with the same idempotency key.
+
+## 4. Evaluate one authorized checkout
+
+First use synthetic data, then one cart that an operator already intends to
+buy. Compare the observed verdict with the operator's expectations. Include
+unavailable or dropped observations when evaluating reliability. Complex
+multi-line carts, nonzero discounts and unfamiliar checkout versions fall
+outside the first pilot.
+
+The reference has been exercised locally against Portage's native Ruby
+summary, a real local Ruby-to-Python connection and the ProveCart verification
+engine with synthetic checkout fixtures. The upstream Portage hook and a
+live merchant purchase still require the maintainer's validation.
+
+The separate [enforcement reference](../tools/checkout-guard/portage_precheck.py)
+is available for supervised, opt-in integration after monitoring is
+evaluated. The host must keep the quote current, prevent duplicate settlement,
+validate the signed verdict for the exact checkout and pause on a failed
+check. The monitor worker cannot authorize enforcement or payment.
+
+For feedback, the project name, scenario type, verdict and whether the
+native checkout proceeded are enough. Keep customer information, API keys,
+merchant checkout IDs and payment credentials private.
+
+[REST quickstart](live-verification.md) · [API contract](https://api.provecart.com/openapi.json)

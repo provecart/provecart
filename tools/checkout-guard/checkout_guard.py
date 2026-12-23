@@ -62,9 +62,13 @@ def check(kind, subject, transport, idempotency_key, mode='enforce'):
         result = {'permit': False, 'verdict': verdict, 'record_id': verification.get('record_id'),
                   'corrections': verification.get('corrections', [])}
         if mode == 'monitor':
-            if verification.get('monitoring') is not True or verification.get('verdict_token') is not None:
+            if (verification.get('monitoring') is not True
+                    or verification.get('verdict_token') is not None
+                    or verification.get('would_allow') is not (verdict == 'MATCH')
+                    or not isinstance(verification.get('record_id'), str)
+                    or not verification['record_id']):
                 return dict(denied, reason='unexpected monitoring result')
-            return dict(result, monitoring=True, would_allow=bool(verification.get('would_allow')))
+            return dict(result, monitoring=True, would_allow=verification['would_allow'])
         if verdict != 'MATCH' or verification.get('monitoring'):
             return result
         if not all(isinstance(verification.get(k), str) and verification[k] for k in ('record_id','verdict_token','cart_hash')):
@@ -75,6 +79,15 @@ def check(kind, subject, transport, idempotency_key, mode='enforce'):
             return dict(denied, reason='verdict validation failed')
         return dict(result, permit=True, expires_at=proof['expires_at'], cart_hash=proof['cart_hash'],
                     verdict_token=verification['verdict_token'])
+    except HTTPError as error:
+        status = {
+            401: 'unauthorized', 402: 'payment_required', 403: 'unauthorized',
+            409: 'conflict', 422: 'invalid_request', 429: 'rate_limited',
+            503: 'temporary_unavailable',
+        }.get(error.code, 'unavailable')
+        retry_after = error.headers.get('Retry-After', '') if error.headers else ''
+        delay = int(retry_after) if retry_after.isdecimal() and len(retry_after) <= 9 else None
+        return dict(denied, reason='verification request failed', failure=status, retry_after=delay)
     except Exception:
         return dict(denied, reason='verification or checkout reconciliation unavailable')
 
