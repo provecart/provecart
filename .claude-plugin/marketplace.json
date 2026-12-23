@@ -8,7 +8,7 @@
       "name": "provecart-precheck",
       "source": "./integrations/claude-code",
       "description": "Verify proposed purchases, travel bookings, reservations, digital-service charges, and invoices against confirmed requirements before payment.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ],
   "description": "Public ProveCart verification integrations and opt-in agent guidance."
