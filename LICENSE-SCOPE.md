@@ -1,0 +1,1 @@
+Owner authorized MIT for owned public code and documentation, two new files only.
