@@ -70,3 +70,21 @@ def test_real_langgraph_graph_if_available():
     g.add_edge("pay", lg.END); g.add_edge("ask", lg.END)
     out = g.compile().invoke({"cart": CART})
     assert out["paid"] is True and out["provecart_decision"] == "proceed"
+
+
+@pytest.mark.parametrize("response, expected", [
+    (match_response(), "proceed"),
+    (review_response(), "escalate"),
+])
+def test_recheck_clears_previous_corrections(response, expected):
+    client = FakeClient(responses=[block_fixable_response(), response])
+    check = provecart_check_node(client)
+    state = {"cart": CART}
+    state.update(check(state))
+    assert provecart_route(state) == "fix"
+    assert state["provecart_corrections"]
+
+    # LangGraph retains keys omitted from the next partial update.
+    state.update(check(state))
+    assert provecart_route(state) == expected
+    assert state["provecart_corrections"] == []

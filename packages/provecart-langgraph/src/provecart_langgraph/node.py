@@ -63,6 +63,9 @@ def provecart_check_node(client=None, *, check="cart", cart_key="cart",
                   "provecart_detail": detail}
         if decision == "fix":
             update["provecart_corrections"] = detail.get("corrections") or response.get("corrections") or []
+        elif isinstance(state, dict) and "provecart_corrections" in state:
+            # A partial update would otherwise preserve an earlier fix request.
+            update["provecart_corrections"] = []
         return update
     node.__name__ = "provecart_check"
     return node
